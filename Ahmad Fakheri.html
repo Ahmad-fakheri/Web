@@ -1,0 +1,2068 @@
+<!DOCTYPE html>
+<!-- saved from url=(0024)https://ahmadfakheri.ir/ -->
+<html lang="en" dir="ltr" class="js has-cursor"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Ahmad Fakheri | Motion Designer</title>
+<meta name="description" content="Ahmad Fakheri — motion designer. Where creativity meets motion.">
+<meta name="theme-color" content="#05070a">
+<link rel="icon" type="image/png" href="./Ahmad Fakheri_files/prof.png">
+<script>document.documentElement.classList.add('js')</script>
+
+<!-- =====================================================================
+     Ahmad Fakheri — portfolio
+     Files expected next to this page:
+       asset/desktop.mp4  asset/mobile.mp4  asset/Footer.mp4
+       asset/prof.png
+       long-form/1..20.mp4   long-thumbnail/1..20.png
+     Everything you will want to edit (links, videos, works) is in the
+     CONFIG block at the top of the main <script> at the bottom.
+     ===================================================================== -->
+
+<style>
+/* =====================================================================
+   1. TOKENS
+   Palette: near-black base, one blue, white text. Surfaces read as
+   smoked matte glass over dark metal: low blur, fine grain, one hairline
+   highlight on the top edge, no glow except where something is active.
+   ===================================================================== */
+:root{
+  --bg:#05070a;
+  --ink:#eef2f8;
+  --mute:#8b95a7;
+  --faint:#566073;
+  --blue:#0062ff;
+  --blue-2:#3d86ff;
+  --line:rgba(255,255,255,.075);
+  --line-2:rgba(255,255,255,.15);
+  --metal:linear-gradient(180deg,rgba(31,35,44,.80),rgba(14,16,21,.90));
+  --noise:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 1 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
+  /* --- tactile surfaces (shared by buttons, nav capsule, dock) --- */
+  --disc:radial-gradient(120% 140% at 50% 0%,#3b404b 0%,#242830 52%,#171a20 100%);
+  --disc-edge:inset 0 1px 0 rgba(255,255,255,.2),inset 0 0 0 1px rgba(255,255,255,.06),inset 0 -1px 0 rgba(61,134,255,.55),0 10px 18px -8px rgba(0,0,0,.85);
+  --bezel:#161a21;
+  --lit:linear-gradient(180deg,#4a92ff 0%,#0a66ff 52%,#0050d4 100%);
+  --pill:radial-gradient(120% 230% at 0% 50%,rgba(61,134,255,.30) 0%,rgba(61,134,255,.07) 42%,transparent 68%) padding-box,linear-gradient(#050608,#050608) padding-box,linear-gradient(90deg,rgba(90,155,255,.95) 0%,rgba(61,134,255,.38) 38%,rgba(255,255,255,.07) 100%) border-box;
+  --ease:cubic-bezier(.22,1,.36,1);
+  --bounce:cubic-bezier(.34,1.56,.64,1);
+  --pad:clamp(20px,5vw,72px);
+  --maxw:1280px;
+}
+
+/* =====================================================================
+   2. BASE
+   ===================================================================== */
+*{box-sizing:border-box;margin:0;padding:0}
+html{background:var(--bg);-webkit-text-size-adjust:100%}
+body{font-family:'Outfit',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;background:var(--bg);color:var(--ink);line-height:1.5;overflow-x:clip;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;word-spacing:.06em}
+body.lock{overflow:hidden}
+img,video,svg{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+ul{list-style:none}
+:focus-visible{outline:2px solid var(--blue-2);outline-offset:3px}
+.ic{width:1em;height:1em;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.ic.fill{fill:currentColor;stroke:none}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
+/* smoked glass over dark metal */
+.glass{position:relative;background:var(--metal);border:1px solid var(--line);box-shadow:inset 0 1px 0 rgba(255,255,255,.06),0 18px 40px -22px rgba(0,0,0,.9);-webkit-backdrop-filter:blur(16px) saturate(150%);backdrop-filter:blur(16px) saturate(150%)}
+.glass::before{content:"";position:absolute;inset:0;border-radius:inherit;background:var(--noise);opacity:.05;mix-blend-mode:overlay;pointer-events:none}
+
+/* layout */
+.sec{position:relative;padding:clamp(80px,11vw,150px) 0}
+.wrap{width:100%;max-width:var(--maxw);margin:0 auto;padding:0 var(--pad)}
+.sh{text-align:center;margin-bottom:clamp(34px,5vw,64px)}
+.h2{font-size:clamp(2.4rem,6vw,5rem);font-weight:700;letter-spacing:-.035em;line-height:1}
+.sub{color:var(--mute);margin:16px auto 0;font-size:clamp(1rem,1.4vw,1.15rem);max-width:46ch}
+
+/* =====================================================================
+   3. TEXT + REVEAL ANIMATION
+   Letters start blurred and low, then rise with a small bounce.
+   ===================================================================== */
+.sp-w{display:inline-block;white-space:nowrap}
+.sp-c{display:inline-block}
+.js [data-split]:not(.in) .sp-c{opacity:0}
+.js [data-split].in .sp-c{animation:chMove .95s var(--bounce) backwards,chFade .8s ease-out backwards;animation-delay:calc(var(--i)*var(--st,28ms) + var(--d,0ms))}
+@keyframes chMove{from{transform:translate3d(0,.6em,0) scale(.9)}to{transform:none}}
+@keyframes chFade{from{opacity:0;filter:blur(14px)}to{opacity:1;filter:none}}
+
+.js [data-rv]:not(.in){opacity:0}
+.js [data-rv].in{animation:rv .95s var(--ease) backwards;animation-delay:var(--d,0ms)}
+@keyframes rv{from{opacity:0;transform:translate3d(0,22px,0);filter:blur(8px)}to{opacity:1;transform:none;filter:none}}
+
+/* =====================================================================
+   4. BUTTONS
+   Two plain pills: no glow, no sub-text. Hover: a gentle swell and one slow, wide light band. Nothing reflows.
+     .cta   = solid blue        .btn-g = dark with a hairline
+   ===================================================================== */
+.cta,.btn-g{--h:54px;--ring:5px;position:relative;overflow:hidden;isolation:isolate;display:inline-flex;align-items:center;justify-content:center;gap:10px;height:var(--h);--px:28px;padding:0 var(--px);border-radius:999px;color:#fff;font-size:1rem;font-weight:600;letter-spacing:-.005em;line-height:1;white-space:nowrap;cursor:pointer;-webkit-tap-highlight-color:transparent;will-change:transform;backface-visibility:hidden;transition:filter .8s ease,box-shadow .9s ease,transform 1s var(--ease)}
+/* .cta  = reference 3: a lit pill sitting in a dark bezel (silver there, brand blue here) */
+.cta{background:linear-gradient(180deg,#4a92ff 0%,#0a66ff 52%,#0050d4 100%);text-shadow:0 1px 0 rgba(0,24,90,.45);
+  box-shadow:0 0 0 var(--ring) var(--bezel),0 0 0 calc(var(--ring) + 1px) rgba(255,255,255,.09),inset 0 1px 0 rgba(255,255,255,.42),inset 0 -9px 14px -8px rgba(0,28,110,.65),0 16px 30px -14px rgba(0,98,255,.6)}
+/* .btn-g = reference 1: black pill, hairline rim that glows at one end and fades out */
+.btn-g{border:1px solid transparent;
+  background:radial-gradient(120% 230% at 0% 50%,rgba(61,134,255,.30) 0%,rgba(61,134,255,.07) 42%,transparent 68%) padding-box,linear-gradient(#050608,#050608) padding-box,linear-gradient(90deg,rgba(90,155,255,.95) 0%,rgba(61,134,255,.38) 38%,rgba(255,255,255,.07) 100%) border-box;
+  box-shadow:0 14px 28px -16px rgba(0,0,0,.9)}
+.cta .ic,.btn-g .ic{width:1.1em;height:1.1em}
+.cta:hover,.cta:focus-visible{filter:brightness(1.12) saturate(1.05)}
+.btn-g:hover,.btn-g:focus-visible{filter:brightness(1.25);box-shadow:0 0 22px -6px rgba(61,134,255,.55),0 14px 28px -16px rgba(0,0,0,.9)}
+.cta::after,.btn-g::after{content:"";position:absolute;inset:0;border-radius:inherit;background:linear-gradient(105deg,transparent 10%,rgba(255,255,255,.1) 30%,rgba(255,255,255,.4) 50%,rgba(255,255,255,.1) 70%,transparent 90%);opacity:0;transform:translateX(-140%);pointer-events:none;transition:opacity .7s ease,transform 0s linear .7s}
+.btn-g::after{background:linear-gradient(105deg,transparent 10%,rgba(120,170,255,.07) 30%,rgba(120,170,255,.26) 50%,rgba(120,170,255,.07) 70%,transparent 90%)}
+.cta .ic,.btn-g .ic{transition:transform .8s var(--ease)}
+/* hover: swell (transform only, so the hit area never shifts), one wide light band glides across, icon tilts */
+@media (hover:hover){
+  /* tune the light: --shine-t (duration) and the gradient stops on ::after */
+  .cta:hover,.cta:focus-visible,.btn-g:hover,.btn-g:focus-visible{transform:scale(1.045)}
+  .cta:hover::after,.btn-g:hover::after,.cta:focus-visible::after,.btn-g:focus-visible::after{opacity:1;transform:translateX(140%);transition:opacity .5s ease,transform var(--shine-t,2.8s) cubic-bezier(.4,.1,.2,1)}
+  .cta:hover .ic,.btn-g:hover .ic{transform:translateX(3px) rotate(-6deg) scale(1.06)}
+}
+.cta:active,.btn-g:active{transform:scale(.97);transition-duration:.25s}
+
+.hero-btns,
+/* sizes */
+.cta-sm{--h:42px;--ring:4px;--px:18px;padding:0 var(--px);font-size:.93rem}
+.cta-lg{--h:60px;--px:34px;padding:0 var(--px);font-size:1.05rem}
+.btn-sm{--h:46px;--px:24px;padding:0 var(--px);font-size:.95rem}
+
+/* =====================================================================
+   5. NAV
+   Top of page: bare links over the video.
+   After scrolling: a fully rounded frosted-glass pill. The glass lives
+   on its own layer (blur + saturation, light top edge) and fades in,
+   so it never snaps. There is no progress line.
+   ===================================================================== */
+.nav{position:fixed;inset:0 0 auto 0;z-index:100;display:flex;justify-content:center;padding:18px 16px 0;pointer-events:none;transition:padding .6s var(--ease)}
+.nav.scrolled{padding-top:12px}
+.nav-in{position:relative;isolation:isolate;pointer-events:auto;width:100%;max-width:1440px;height:72px;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;padding:0 12px 0 14px;border-radius:999px;transition:max-width .8s var(--ease),height .6s var(--ease);animation:navIn 1.1s var(--ease) .1s backwards}
+@keyframes navIn{from{opacity:0;transform:translateY(-24px)}to{opacity:1;transform:none}}
+.nav.scrolled .nav-in{max-width:960px;height:64px}
+.nav-in::before{content:"";position:absolute;z-index:-1;inset:0;border-radius:inherit;background:linear-gradient(180deg,rgba(52,59,75,.5) 0%,rgba(16,19,26,.66) 100%);border:1px solid rgba(255,255,255,.1);box-shadow:inset 0 1px 0 rgba(255,255,255,.17),inset 0 -1px 0 rgba(255,255,255,.04),0 1px 0 rgba(0,0,0,.45),0 28px 52px -24px rgba(0,0,0,.95);-webkit-backdrop-filter:blur(24px) saturate(175%);backdrop-filter:blur(24px) saturate(175%);opacity:0;transition:opacity .5s ease;pointer-events:none}
+.nav.scrolled .nav-in::before{opacity:1}
+.nav-in::after{content:"";position:absolute;z-index:-1;left:9%;right:9%;top:0;height:1px;background:linear-gradient(90deg,transparent,rgba(255,255,255,.55),transparent);opacity:0;transition:opacity .5s;pointer-events:none}
+.nav.scrolled .nav-in::after{opacity:.55}
+.brand{justify-self:start;display:flex;align-items:center;gap:12px;font-weight:600;letter-spacing:-.01em}
+.avatar{position:relative;width:44px;height:44px;border-radius:50%;overflow:hidden;background:#12161d;border:1.5px solid rgba(255,255,255,.22);display:grid;place-items:center;font-size:.8rem;color:var(--mute);transition:border-color .4s,transform .5s var(--bounce),width .5s var(--ease),height .5s var(--ease)}
+.avatar::before{content:attr(data-i);position:absolute}
+.avatar img{position:relative;width:100%;height:100%;object-fit:cover}
+.brand:hover .avatar{border-color:var(--blue-2);transform:scale(1.07)}
+.nav.scrolled .avatar{width:40px;height:40px}
+.links{position:relative;display:flex;gap:4px;padding:5px;border-radius:999px;background:rgba(6,8,12,.35);box-shadow:inset 0 0 0 1px rgba(255,255,255,.09),inset 0 2px 8px rgba(0,0,0,.55)}
+.links a{position:relative;z-index:1;padding:9px 22px;border-radius:999px;font-size:.93rem;font-weight:500;color:#7f8897;transition:color .3s}
+.links a:hover,.links a.on{color:#fff}
+.ind{position:absolute;z-index:0;top:5px;bottom:5px;left:0;width:0;border-radius:999px;background:var(--disc);box-shadow:var(--disc-edge);opacity:0;transition:transform .55s var(--ease),width .55s var(--ease),opacity .3s}
+.nav-r{justify-self:end;display:flex;align-items:center;gap:10px}
+.burger{display:none;width:46px;height:46px;border-radius:50%;place-items:center;align-content:center;gap:6px;background:var(--disc);box-shadow:var(--disc-edge),0 0 0 4px var(--bezel),0 0 0 5px rgba(255,255,255,.08)}
+.burger i{display:block;width:18px;height:1.5px;background:#fff;transition:transform .45s var(--ease),opacity .3s}
+.burger[aria-expanded=true] i:first-child{transform:translateY(3.7px) rotate(45deg)}
+.burger[aria-expanded=true] i:last-child{transform:translateY(-3.7px) rotate(-45deg)}
+.drawer{position:absolute;top:calc(100% + 10px);left:0;right:0;padding:10px;border-radius:28px;display:grid;pointer-events:none;opacity:0;transform:translateY(-10px) scale(.98);transform-origin:top center;transition:opacity .35s,transform .5s var(--ease)}
+.drawer.open{opacity:1;transform:none;pointer-events:auto}
+.drawer a{padding:15px 18px;border-radius:18px;font-size:1.1rem;font-weight:500;color:#cbd3df;transition:background .3s,color .3s}
+.drawer a:hover{background:rgba(255,255,255,.05);color:#fff}
+.drawer a.on{background:var(--disc);box-shadow:var(--disc-edge);color:#fff}
+
+@media (max-width:900px){
+  .links{display:none}
+  .burger{display:grid}
+  .nav-in{grid-template-columns:1fr auto;height:64px}
+}
+@media (max-width:460px){
+  .brand-name{display:none}
+}
+
+/* =====================================================================
+   6. HERO
+   The video owns the screen. The tagline is a small, light line that sits
+   right above the two buttons at the bottom. Letters still rise out of a
+   mask, and a soft light wave keeps travelling through "Motion".
+   ===================================================================== */
+.hero{position:relative;height:100vh;height:100svh;min-height:620px;display:grid;place-items:end center;overflow:clip;isolation:isolate;background:var(--bg)}
+.hero-media{position:absolute;inset:0;z-index:-3;transform:translate3d(0,calc(var(--hp,0)*70px),0) scale(calc(1 + var(--hp,0)*.06))}
+.hero-media video{width:100%;height:100%;object-fit:cover;animation:vidIn 2.6s var(--ease) backwards}
+@keyframes vidIn{from{transform:scale(1.12);opacity:0}to{transform:none;opacity:1}}
+.hero-shade{position:absolute;inset:0;z-index:-2;background:
+  linear-gradient(180deg,rgba(5,7,10,.78) 0%,rgba(5,7,10,.22) 26%,rgba(5,7,10,.42) 64%,var(--bg) 100%),
+  radial-gradient(120% 85% at 50% 46%,transparent 38%,rgba(5,7,10,.6) 100%)}
+.hero-dim{position:absolute;inset:0;z-index:-1;background:var(--bg);opacity:calc(var(--hp,0)*.75);pointer-events:none}
+.hero-c{display:flex;flex-direction:column;align-items:center;text-align:center;padding:90px var(--pad) clamp(112px,17svh,170px);transform:translate3d(0,calc(var(--hp,0)*-50px),0);opacity:calc(1 - var(--hp,0)*1.25)}
+.hero-h{font-size:clamp(1.05rem,1.8vw,1.4rem);font-weight:300;line-height:1.35;letter-spacing:.01em;color:rgba(238,242,248,.88);text-wrap:balance}
+.kin .mw{display:inline-block;overflow:hidden;vertical-align:bottom;white-space:nowrap;padding:.12em .09em .2em;margin:-.12em -.09em -.2em}
+.kin .mc{display:inline-block;transform-origin:0 100%;will-change:transform}
+.js .kin:not(.in) .mc{opacity:0;transform:translate3d(0,118%,0)}
+.js .kin.in .mc{animation:kinUp 1.2s var(--ease) backwards;animation-delay:calc(var(--i)*var(--st,40ms) + var(--d,0ms))}
+@keyframes kinUp{from{opacity:0;transform:translate3d(0,118%,0) rotate(10deg);filter:blur(8px)}55%{opacity:1}to{opacity:1;transform:none;filter:none}}
+.js .kin.in .acc .mc{animation:kinUp 1.2s var(--ease) backwards,glint 7s ease-in-out infinite;animation-delay:calc(var(--i)*var(--st,40ms) + var(--d,0ms)),calc(var(--d,0ms) + 2.6s + var(--j,0)*120ms)}
+@keyframes glint{70%{color:#f2f7ff;transform:translate3d(0,-.045em,0)}}
+.hero-btns{display:flex;gap:22px;flex-wrap:wrap;justify-content:center;margin-top:clamp(18px,2.4vw,26px)}
+@media (max-width:520px){
+  .hero-btns{flex-direction:column;align-items:stretch;width:min(100%,320px)}
+  .hero-shade{background:linear-gradient(180deg,rgba(5,7,10,.8) 0%,rgba(5,7,10,.3) 24%,rgba(5,7,10,.62) 66%,var(--bg) 100%)}
+}
+
+/* =====================================================================
+   7. LATEST WORK
+   The video fills the whole screen. On desktop its right side melts into the
+   page with a fade and the details sit there; on mobile the bottom melts and
+   the details sit underneath. The video eases in from a slight zoom.
+   ===================================================================== */
+@keyframes lvIn{from{opacity:0}to{opacity:1}}
+.chip{display:inline-flex;align-items:center;gap:9px;padding:9px 16px;border-radius:999px;font-size:.88rem;font-weight:500;color:#dbe1ea}
+.chip.glass{border:1px solid rgba(255,255,255,.2);background:linear-gradient(180deg,rgba(255,255,255,.15),rgba(255,255,255,.04) 62%),rgba(16,24,40,.2);box-shadow:inset 0 1px 0 rgba(255,255,255,.35),inset 0 -1px 0 rgba(90,155,255,.3),0 12px 24px -14px rgba(0,0,0,.8);-webkit-backdrop-filter:blur(12px) saturate(165%);backdrop-filter:blur(12px) saturate(165%)}
+.chip.ok{color:#cfe0ff}
+.chip.ok i{width:7px;height:7px;border-radius:50%;background:#35d07f;box-shadow:0 0 0 4px rgba(53,208,127,.16)}
+
+/* Watch: a frosted-glass pill (the video stays visible through it) holding a lit blue play disc that sends out ripples */
+.watch{position:relative;overflow:hidden;isolation:isolate;display:inline-flex;align-items:center;gap:16px;height:68px;padding:0 32px 0 9px;border:1px solid rgba(255,255,255,.22);border-radius:999px;color:#fff;font-size:1.08rem;font-weight:600;letter-spacing:-.005em;line-height:1;white-space:nowrap;cursor:pointer;-webkit-tap-highlight-color:transparent;
+  background:linear-gradient(180deg,rgba(255,255,255,.17),rgba(255,255,255,.04) 62%),rgba(16,24,40,.2);
+  -webkit-backdrop-filter:blur(12px) saturate(165%);backdrop-filter:blur(12px) saturate(165%);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.4),inset 0 -1px 0 rgba(90,155,255,.35),0 0 0 5px rgba(255,255,255,.05),0 18px 36px -16px rgba(0,0,0,.75);
+  will-change:transform;backface-visibility:hidden;transition:transform 1s var(--ease),filter .8s ease,box-shadow .9s ease}
+.watch::after{content:"";position:absolute;inset:0;border-radius:inherit;background:linear-gradient(105deg,transparent 10%,rgba(255,255,255,.08) 30%,rgba(255,255,255,.3) 50%,rgba(255,255,255,.08) 70%,transparent 90%);opacity:0;transform:translateX(-140%);pointer-events:none;transition:opacity .7s ease,transform 0s linear .7s}
+.w-disc{position:relative;flex:none;width:50px;height:50px;border-radius:50%;display:grid;place-items:center;background:var(--lit);box-shadow:inset 0 1px 0 rgba(255,255,255,.45),inset 0 -8px 12px -6px rgba(0,28,110,.65),0 8px 18px -6px rgba(0,98,255,.7);transition:transform .8s var(--ease)}
+.w-disc .ic{width:1.25em;height:1.25em;margin-left:2px;filter:drop-shadow(0 1px 0 rgba(0,24,90,.4));transition:transform .8s var(--ease)}
+.w-ring{position:absolute;inset:0;border-radius:50%;border:2px solid rgba(110,165,255,.75);opacity:0;animation:wPulse 2.6s ease-out infinite}
+.w-ring+.w-ring{animation-delay:1.3s}
+@keyframes wPulse{0%{transform:scale(1);opacity:.7}100%{transform:scale(2.3);opacity:0}}
+@media (hover:hover){
+  .watch:hover,.watch:focus-visible{transform:scale(1.035);filter:brightness(1.14);box-shadow:inset 0 1px 0 rgba(255,255,255,.55),inset 0 -1px 0 rgba(90,155,255,.5),0 0 0 5px rgba(255,255,255,.07),0 0 34px -6px rgba(61,134,255,.5),0 18px 36px -16px rgba(0,0,0,.75)}
+  .watch:hover::after,.watch:focus-visible::after{opacity:1;transform:translateX(140%);transition:opacity .5s ease,transform var(--shine-t,2.8s) cubic-bezier(.4,.1,.2,1)}
+  .watch:hover .w-disc,.watch:focus-visible .w-disc{transform:scale(1.07)}
+  .watch:hover .w-disc .ic,.watch:focus-visible .w-disc .ic{transform:scale(1.06)}
+}
+.watch:active{transform:scale(.98);transition-duration:.25s}
+@media (prefers-reduced-motion:reduce){.w-ring{animation:none}}
+
+
+/* =====================================================================
+   8. SELECTED WORKS
+   ===================================================================== */
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(14px,1.8vw,24px)}
+.card{position:relative;aspect-ratio:16/9;border-radius:20px;overflow:hidden;cursor:pointer;background:linear-gradient(180deg,#171b22,#0b0d11);border:1px solid var(--line);isolation:isolate;transition:transform .6s var(--ease),border-color .4s,box-shadow .6s var(--ease)}
+.card img,.card video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform 1.1s var(--ease),opacity .5s}
+.card video{opacity:0}
+.card::after{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(180deg,transparent 40%,rgba(5,7,10,.88));opacity:0;transition:opacity .45s;pointer-events:none}
+.card-cap{position:absolute;z-index:2;left:0;right:0;bottom:0;display:flex;align-items:flex-end;justify-content:space-between;gap:12px;padding:18px 20px;opacity:0;transform:translateY(14px);transition:opacity .45s,transform .6s var(--ease)}
+.card-cap h3{font-size:1.05rem;font-weight:600;letter-spacing:-.01em;line-height:1.25}
+.card-cap p{font-size:.8rem;color:#aab3c2;margin-top:2px}
+.card-play{flex:none;width:38px;height:38px;border-radius:50%;display:grid;place-items:center;background:var(--blue);font-size:.9rem;transform:scale(.6);transition:transform .6s var(--bounce)}
+.card-bar{position:absolute;z-index:3;left:0;right:0;bottom:0;height:2px;background:rgba(255,255,255,.08);opacity:0;transition:opacity .3s}
+.card-bar i{display:block;height:100%;background:var(--blue-2);transform:scaleX(0);transform-origin:left}
+@media (hover:hover){
+  .card:hover,.card:focus-visible{transform:scale(1.02);border-color:rgba(255,255,255,.2);box-shadow:0 26px 50px -26px rgba(0,0,0,.95),0 0 0 1px rgba(61,134,255,.18)}
+  .card:hover img,.card:focus-visible img{transform:scale(1.045)}
+  .card.hot video{opacity:1}
+  .card:hover::after,.card:focus-visible::after{opacity:1}
+  .card:hover .card-cap,.card:focus-visible .card-cap{opacity:1;transform:none}
+  .card:hover .card-play,.card:focus-visible .card-play{transform:none}
+  .card.hot .card-bar{opacity:1}
+  .card.hot .card-bar i{animation:bar 6s linear infinite}
+}
+@keyframes bar{to{transform:scaleX(1)}}
+@media (hover:none){
+  .card::after{opacity:1}
+  .card-cap{opacity:1;transform:none;padding:14px 16px}
+  .card-cap h3{font-size:.95rem}
+  .card-play{transform:none;width:34px;height:34px}
+}
+.xtra{display:none}
+.grid.open .xtra{display:block;animation:cardIn .8s var(--ease) backwards;animation-delay:calc(var(--k)*70ms)}
+@keyframes cardIn{from{opacity:0;transform:translate3d(0,34px,0)}to{opacity:1;transform:none}}
+.more{display:flex;justify-content:center;margin-top:clamp(30px,4vw,50px)}
+#moreBtn .ic{transition:rotate .25s ease}
+#moreBtn[aria-expanded=true] .ic{rotate:180deg}
+@media (max-width:980px){.grid{grid-template-columns:repeat(2,1fr)}}
+@media (max-width:600px){.grid{grid-template-columns:1fr}}
+
+/* =====================================================================
+   10. FOOTER
+   Role pill, big name and the contact button stacked on the left; the video
+   sits whole (never cropped) on the right and melts into the page on its left
+   edge. Links and copyright share one quiet bar underneath.
+   ===================================================================== */
+.foot{position:relative;isolation:isolate;border-top:1px solid var(--line);padding:0;overflow:clip}
+.foot-top{position:relative;padding-top:clamp(72px,9vw,130px)}
+.foot::before{content:"";position:absolute;z-index:-1;right:0;bottom:0;width:75%;height:100%;background:radial-gradient(60% 60% at 70% 55%,rgba(0,98,255,.14),transparent 72%);pointer-events:none}
+.foot-l{position:relative;z-index:2;display:flex;flex-direction:column;align-items:flex-start;max-width:min(560px,46%)}
+.foot-eyebrow{display:inline-flex;padding:8px 18px;border:1px solid transparent;border-radius:999px;background:var(--pill);box-shadow:0 12px 24px -14px rgba(0,0,0,.9);font-size:.78rem;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:#dbe1ea}
+.foot-name{margin-top:clamp(18px,2.4vw,28px);font-size:clamp(3rem,7vw,6.6rem);font-weight:700;letter-spacing:-.04em;line-height:.96}
+/* name: letters swing up out of a mask (rotate + blur + scale), then a blue light wave keeps running through them */
+.js .foot-name.kin.in .mc{animation:nameIn 1.4s var(--ease) backwards,nameWave 7s ease-in-out infinite;animation-delay:calc(var(--i)*var(--st,62ms) + var(--d,0ms)),calc(var(--d,0ms) + 2.8s + var(--i)*95ms)}
+@keyframes nameIn{from{opacity:0;transform:translate3d(0,120%,0) rotate(16deg) scale(.86);filter:blur(12px)}55%{opacity:1}to{opacity:1;transform:none;filter:none}}
+@keyframes nameWave{0%,58%,100%{color:#eef2f8;transform:none}72%{color:#6aa3ff;transform:translate3d(0,-.05em,0)}86%{color:#eef2f8;transform:none}}
+.foot-cta{margin-top:clamp(30px,3.6vw,44px)}
+/* a plain rectangle on the right: sharp top, bottom and right edge, only its left side melts into the page */
+.foot-bar{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:14px 28px;margin-top:clamp(36px,5vw,64px);padding:22px 0 calc(40px + env(safe-area-inset-bottom));border-top:1px solid var(--line)}
+.foot-nav{display:flex;flex-wrap:wrap;gap:6px 24px;font-size:.93rem}
+.foot-nav a{padding:4px 0;color:var(--mute);font-weight:500;transition:color .2s}
+.foot-nav a:hover{color:#fff}
+.copy{color:var(--faint);font-size:.82rem}
+@media (max-width:860px){
+  .foot-bar{flex-direction:column-reverse;align-items:flex-start}
+}
+
+/* =====================================================================
+   11. DOCK (social links)
+   Fixed at the bottom. At the end of the page it settles onto the footer
+   line and lights up in each brand's colour. On hover only the colour
+   changes: no names, no movement.
+   ===================================================================== */
+.dock-w{position:fixed;left:50%;bottom:calc(22px + env(safe-area-inset-bottom));z-index:90;transform:translate3d(-50%,0,0);will-change:transform;pointer-events:none}
+.dock{pointer-events:auto;display:flex;gap:8px;padding:8px;border-radius:999px;border-color:transparent;background:linear-gradient(180deg,rgba(24,27,34,.78),rgba(9,11,15,.9));box-shadow:inset 0 1px 0 rgba(255,255,255,.07),inset 0 2px 10px rgba(0,0,0,.5),0 18px 40px -22px rgba(0,0,0,.9);animation:dockIn 1.1s var(--ease) 1.8s backwards;transition:border-color .5s,transform .6s var(--bounce)}
+/* the capsule outline: a soft white edge, brighter on top, drawn as a 1px masked gradient */
+.dock::after{content:"";position:absolute;inset:-1px;border-radius:inherit;padding:1px;background:linear-gradient(180deg,rgba(255,255,255,.34),rgba(255,255,255,.08) 48%,rgba(255,255,255,.16));-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);mask-composite:exclude;pointer-events:none;transition:opacity .5s}
+@keyframes dockIn{from{opacity:0;transform:translateY(40px) scale(.9)}to{opacity:1;transform:none}}
+.dock.docked{transform:scale(1.06);border-color:rgba(96,152,255,.55)}
+.dock.docked::after{opacity:0}
+/* each icon rests flat and grey; on hover/focus it rises into a raised dark disc with a blue underline-rim */
+.dk{position:relative;width:46px;height:46px;border-radius:50%;display:grid;place-items:center;color:#7f8897;background:transparent;transition:color .3s ease,background .3s ease,box-shadow .3s ease,transform .45s var(--bounce)}
+.dk svg{width:21px;height:21px;fill:currentColor}
+.dk:hover,.dk:focus-visible{color:#fff;background:var(--disc);box-shadow:var(--disc-edge);transform:translateY(-3px) scale(1.14)}
+.dk:active{transform:translateY(0) scale(.94)}
+.dock.docked .dk{color:#c3cbd9}
+.dock.docked .dk:hover{color:#fff}
+@media (max-width:520px){.dk{width:44px;height:44px}.dock{padding:6px;gap:6px}}
+
+/* =====================================================================
+   12. VIDEO MODAL
+   ===================================================================== */
+.modal{position:fixed;inset:0;z-index:300;display:grid;place-items:center;padding:clamp(12px,3vw,32px);visibility:hidden;opacity:0;transition:opacity .4s,visibility 0s .4s}
+.modal.open{visibility:visible;opacity:1;transition:opacity .4s}
+.m-back{position:absolute;inset:0;background:rgba(3,4,7,.9)}
+.m-box{position:relative;width:min(100%,1080px);max-height:100%;display:flex;flex-direction:column;gap:14px;transform:translateY(24px) scale(.97);transition:transform .6s var(--ease)}
+.modal.open .m-box{transform:none}
+.m-x{position:absolute;z-index:5;top:-8px;right:-8px;width:40px;height:40px;border-radius:50%;display:grid;place-items:center;background:#12151b;border:1px solid var(--line-2);transform:translateY(-100%);transition:background .3s,transform .5s var(--bounce)}
+.m-x:hover{background:var(--blue);transform:translateY(-100%) rotate(90deg)}
+.player{position:relative;border-radius:20px;overflow:hidden;background:#000;border:1px solid var(--line);aspect-ratio:16/9;max-height:calc(100svh - 190px);margin:0 auto;width:100%}
+.player video{width:100%;height:100%;object-fit:contain;background:#000}
+.p-big{position:absolute;inset:0;margin:auto;width:78px;height:78px;border-radius:50%;display:grid;place-items:center;font-size:1.7rem;background:var(--blue);box-shadow:0 14px 40px -10px rgba(0,98,255,.8);transition:transform .5s var(--bounce),opacity .3s}
+.p-big:hover{transform:scale(1.08)}
+.player:not(.paused) .p-big{opacity:0;pointer-events:none;transform:scale(.7)}
+.p-ctl{position:absolute;left:12px;right:12px;bottom:12px;display:flex;align-items:center;gap:12px;padding:8px 14px;border-radius:999px;transition:opacity .4s,transform .5s var(--ease)}
+.player.idle .p-ctl{opacity:0;transform:translateY(10px)}
+.player.idle{cursor:none}
+.p-b{width:36px;height:36px;border-radius:50%;display:grid;place-items:center;font-size:1.05rem;transition:background .25s}
+.p-b:hover{background:rgba(255,255,255,.1)}
+.p-t{font-size:.8rem;font-variant-numeric:tabular-nums;color:#cbd3df;min-width:36px;text-align:center}
+.p-seek{position:relative;flex:1;height:22px;cursor:pointer;touch-action:none;display:flex;align-items:center}
+.p-seek::before{content:"";position:absolute;left:0;right:0;height:4px;border-radius:4px;background:rgba(255,255,255,.14)}
+.p-seek i{position:absolute;left:0;height:4px;border-radius:4px}
+.p-buf{background:rgba(255,255,255,.18);width:var(--b,0%)}
+.p-fill{background:var(--blue-2);width:var(--p,0%)}
+.p-fill::after{content:"";position:absolute;right:-6px;top:50%;width:12px;height:12px;margin-top:-6px;border-radius:50%;background:#fff;transform:scale(0);transition:transform .3s var(--bounce)}
+.p-seek:hover .p-fill::after,.p-seek:focus-visible .p-fill::after{transform:scale(1)}
+.m-info{display:flex;align-items:flex-start;justify-content:space-between;gap:20px;flex-wrap:wrap;padding:2px 4px}
+.m-info h3{font-size:1.3rem;font-weight:600;letter-spacing:-.02em}
+.m-info p{color:var(--mute);font-size:.95rem;margin-top:2px}
+.m-meta{display:flex;gap:10px;flex-wrap:wrap}
+.m-meta li{padding:8px 14px;border-radius:13px;font-size:.82rem;color:#cbd3df}
+.m-meta small{display:block;font-size:.66rem;letter-spacing:.12em;text-transform:uppercase;color:var(--faint)}
+@media (max-width:560px){.p-t.d,.p-vol{display:none}.m-x{right:0}}
+
+/* =====================================================================
+   13. SKILLS ORBIT
+   A normal (not pinned) section. The page scrolls past it as usual; the
+   wheel only turns the orbit while the pointer is over the orbit itself
+   (see the script at the bottom). One notch = one item.
+   ===================================================================== */
+.so{--so-accent:var(--blue);--so-ink:#fff;--so-mute:#8b97ab;--so-line:rgba(255,255,255,.1);--so-glass:rgba(22,25,32,.85);position:relative;isolation:isolate;font-family:'Outfit',sans-serif;color:var(--so-ink)}
+.so::before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(60% 40% at 50% 100%,rgba(0,98,255,.09),transparent 70%)}
+.so-pin{position:relative;min-height:100vh;min-height:100svh;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:clamp(10px,2svh,22px);padding:calc(80px + 1svh) var(--pad) calc(88px + env(safe-area-inset-bottom));overflow:clip}
+
+.so-hd{position:relative;z-index:2;text-align:center}
+.so .so-h{margin:0;font-size:clamp(2.2rem,4.6vw,3.8rem);font-weight:700;letter-spacing:-.035em;line-height:1.02}
+/* Apple-style headline: each letter fades up out of a blur on Apple's own ease curve. No bounce, no scale, no rotation. */
+.js .so-h[data-split].in .sp-c{animation:soHd 1s cubic-bezier(.28,.11,.32,1) backwards;animation-delay:calc(var(--i)*24ms + var(--d,0ms))}
+@keyframes soHd{from{opacity:0;filter:blur(14px);transform:translate3d(0,.3em,0)}to{opacity:1;filter:blur(0);transform:none}}
+
+.so-stage{--so-r:270px;position:relative;width:max(min(92vw,calc(100vh - var(--so-r)),820px),300px);width:max(min(92vw,calc(100svh - var(--so-r)),820px),300px);aspect-ratio:1;container-type:inline-size;outline:none;touch-action:pan-y}
+.so-stage:focus-visible{outline:1px dashed var(--so-accent);outline-offset:10px;border-radius:50%}
+.so-ring{position:absolute;inset:0;opacity:0}
+
+/* ambient glow that breathes under the orbit */
+.so-glow{position:absolute;inset:-14%;border-radius:50%;pointer-events:none;background:radial-gradient(closest-side,rgba(0,98,255,.14),transparent 72%);animation:so-breathe 6s ease-in-out infinite;opacity:calc(var(--o,0)*.7)}
+@keyframes so-breathe{0%,100%{transform:scale(.94)}50%{transform:scale(1.05)}}
+
+/* orbit line + progress arc */
+.so-orb{position:absolute;inset:0;width:100%;height:100%;transform:scaleX(-1) rotate(-90deg);filter:drop-shadow(0 0 6px rgba(0,98,255,.45))}
+.so-orb circle{fill:none;stroke-width:.25}
+.so-trk{stroke:var(--so-line);transition:stroke .4s ease}
+.so-stage.hot .so-trk{stroke:rgba(255,255,255,.26)}
+.so-arc{stroke:var(--so-accent);stroke-dasharray:239 239;stroke-dashoffset:239}
+
+/* circles: JS sets transform and --f (focus, 0-1) every frame */
+.so-n{--nd:24cqw;position:absolute;left:50%;top:50%;width:var(--nd);height:var(--nd);margin:calc(var(--nd)/-2);padding:0;border:0;background:none;color:var(--so-ink);font:inherit;cursor:pointer;will-change:transform;-webkit-tap-highlight-color:transparent}
+.so-f{position:absolute;inset:0;border-radius:50%;overflow:hidden;display:grid;place-items:center;background:var(--disc);box-shadow:var(--disc-edge),0 0 0 calc(.9cqw*var(--f,0)) var(--bezel),0 0 0 calc(.9cqw*var(--f,0) + 1px*var(--f,0)) rgba(255,255,255,.1),0 14px 30px -8px rgba(0,0,0,.7)}
+.so-f::before{content:"";position:absolute;inset:0;border-radius:50%;background:var(--noise);opacity:.06;mix-blend-mode:overlay;z-index:0}
+.so-f::after{content:"";position:absolute;inset:0;border-radius:50%;z-index:0;background:linear-gradient(180deg,rgba(255,255,255,.26),rgba(255,255,255,0) 46%),var(--lit);opacity:var(--f,0);transition:opacity .6s cubic-bezier(.28,.11,.32,1)}
+.so-c{position:relative;z-index:1;display:flex;flex-direction:column;align-items:center;gap:1.1cqw;opacity:calc(.42 + .58*var(--f,0));transform:scale(calc(1 + .05*var(--f,0)));transition:opacity .6s cubic-bezier(.28,.11,.32,1)}
+.so-ic{display:grid;place-items:center;width:9cqw;height:9cqw;filter:drop-shadow(0 0 calc(8px*var(--f,0)) rgba(0,98,255,.75))}
+.so-ic svg{width:100%;height:100%}
+.so-mo{font-size:8cqw;font-weight:700;letter-spacing:-.02em;line-height:1}
+.so-nm{font-size:max(10px,2cqw);font-weight:500;line-height:1}
+@container (max-width:480px){.so-nm{display:none}}
+.so-n:focus-visible .so-f{outline:2px solid var(--so-ink);outline-offset:3px}
+
+/* ---------- centre panel ----------
+   .so-p is a fixed-size box. Every item lives in its own absolutely positioned layer (.so-ly),
+   so the outgoing and the incoming text can overlap without ever moving the layout. */
+.so-p{position:absolute;left:50%;top:50%;translate:-50% -50%;width:47cqw;height:36cqw;pointer-events:none;opacity:0}
+.so-ly{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1.5cqw;text-align:center;isolation:isolate}
+.so-k{padding:.45em 1.1em;border:1px solid transparent;border-radius:99px;font-size:max(11px,2.1cqw);font-weight:500;line-height:1.2;background:var(--pill)}
+.so-b{position:relative;display:flex;justify-content:center;align-items:flex-start;font-size:16cqw;font-weight:800;line-height:.95;letter-spacing:-.03em}
+.so-b.so-t{display:block;font-size:8.6cqw;line-height:1;letter-spacing:-.02em}
+.so-gl{position:absolute;left:-30%;right:-30%;top:-35%;bottom:-35%;z-index:-1;pointer-events:none;background:radial-gradient(closest-side,rgba(0,98,255,.26),transparent 100%)}
+.so-s{font-size:.5em;font-weight:700;letter-spacing:0;color:var(--so-accent);filter:drop-shadow(0 0 12px rgba(0,98,255,.55))}
+.so-l{font-size:max(14px,3.3cqw);font-weight:500;line-height:1.25}
+
+/* kinetic type: every letter / word rises out of its own mask */
+.so-msk{display:inline-block;vertical-align:bottom}
+.so-wd{display:inline-block;white-space:nowrap}
+.so-ch{display:inline-block;transform-origin:0 100%}
+
+/* number: an invisible copy of the final value reserves the width */
+.so-numwrap{display:inline-grid;font-variant-numeric:tabular-nums}
+.so-numwrap>*{grid-area:1/1}
+.so-ghost{visibility:hidden}
+.so-num{justify-self:end}
+
+.so-live{position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0 0 0 0);clip-path:inset(50%);white-space:nowrap;border:0}
+
+/* hint under the orbit */
+.so-ft{display:flex;justify-content:center;font-size:13px;color:var(--so-mute)}
+.so-hint{padding:.5em 1.1em;border:1px solid transparent;border-radius:999px;background:var(--pill);transition:opacity .3s}
+.so-hint .h-t{display:none}
+.so-go .so-hint{opacity:0}
+@media (hover:none){.so-hint .h-m{display:none}.so-hint .h-t{display:inline}}
+@media (min-width:900px) and (hover:hover){.so-ft{position:absolute;left:var(--pad);bottom:34px}}
+@media (max-width:899px),(hover:none){.so-stage{--so-r:322px}}
+@media (prefers-reduced-motion:reduce){.so-glow{animation:none}}
+
+/* =====================================================================
+   13b. WORKFLOW
+   A timeline panel. A playhead (pentagon head + thin line) runs along it
+   and lights the phase it is over. Labels swap at once: no text transitions.
+   ===================================================================== */
+.wf{position:relative;padding:clamp(80px,11vw,150px) 0}
+.wf-head{display:flex;flex-direction:column;align-items:center;gap:16px;text-align:center;margin-bottom:clamp(28px,4vw,48px)}
+.wf-pill{min-width:10.5em;padding:8px 18px;border-radius:999px;border:1px solid transparent;background:var(--pill);box-shadow:0 12px 24px -14px rgba(0,0,0,.9);font-size:.8rem;font-weight:600;letter-spacing:.2em;line-height:1.2;text-transform:uppercase;font-variant-numeric:tabular-nums}
+.wf-title{height:1.25em;padding-bottom:.1em;font-size:clamp(1.8rem,4.6vw,3.4rem);font-weight:700;letter-spacing:-.035em;line-height:1.1;white-space:nowrap;background:linear-gradient(180deg,#fff 20%,#8493b2);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;color:transparent}
+.wf-panel{position:relative;border-radius:30px;border:0;background:radial-gradient(70% 90% at 50% 50%,rgba(0,98,255,.12),rgba(4,6,10,.8) 70%),#04060a;box-shadow:0 0 0 6px var(--bezel),0 0 0 7px rgba(255,255,255,.08),inset 0 0 0 1px rgba(255,255,255,.05),inset 0 3px 16px rgba(0,0,0,.6),0 44px 90px -40px rgba(0,0,0,.95);overflow-x:auto;overflow-y:hidden;overscroll-behavior-x:contain;scrollbar-width:none}
+.wf-panel::-webkit-scrollbar{display:none}
+.wf-track{position:relative;height:400px;cursor:ew-resize;-webkit-user-select:none;user-select:none}
+.wf-grid{position:absolute;inset:0;pointer-events:none;background-image:linear-gradient(90deg,rgba(255,255,255,.035) 1px,transparent 1px);background-size:5% 100%}
+.wf-bar{position:absolute;z-index:2;height:44px;padding:0 8px;display:flex;align-items:center;justify-content:center;border-radius:999px;font-size:.8rem;font-weight:600;color:#7f8897;white-space:nowrap;overflow:hidden;cursor:grab;background:linear-gradient(180deg,#2b2f38 0%,#1a1d24 100%);border:0;box-shadow:var(--disc-edge);transition:transform .3s var(--ease),box-shadow .3s,filter .25s,color .25s}
+.wf-bar:hover{color:#fff;filter:brightness(1.18)}
+.wf-bar.on{z-index:5;color:#fff;background:var(--lit);text-shadow:0 1px 0 rgba(0,24,90,.45);box-shadow:0 0 0 4px var(--bezel),0 0 0 5px rgba(255,255,255,.09),inset 0 1px 0 rgba(255,255,255,.42),inset 0 -9px 14px -8px rgba(0,28,110,.65),0 14px 26px -12px rgba(0,98,255,.6);transform:scale(1.1)}
+.wf-bar.drag{cursor:grabbing}
+.wf-cti{position:absolute;top:0;bottom:0;left:0;width:2px;margin-left:-1px;z-index:6;pointer-events:none;will-change:transform}
+.wf-cti::before{content:"";position:absolute;left:0;right:0;top:36px;bottom:0;background:linear-gradient(180deg,#78a9ff,#4d88ff 55%,rgba(77,136,255,0))}
+.wf-cti svg{position:absolute;top:8px;left:50%;width:30px;max-width:none;height:34px;margin-left:-15px;overflow:visible;filter:drop-shadow(0 8px 10px rgba(0,98,255,.45))}
+@media (max-width:900px){.wf-track{min-width:860px}}
+/* =====================================================================
+   14. REDUCED MOTION
+   ===================================================================== */
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.001s!important;animation-delay:0s!important;transition-duration:.001s!important;transition-delay:0s!important}
+  .js [data-split]:not(.in) .sp-c,.js [data-rv]:not(.in){opacity:1}
+  .js .kin:not(.in) .mc{opacity:1;transform:none}
+  .foot-name .mc{animation:none!important}
+}
+</style>
+
+<!-- Outfit (latin, variable) embedded so the page looks right offline and behind filters -->
+<style>
+@font-face{font-family:'Outfit';font-style:normal;font-weight:100 900;font-display:swap;src:url(data:font/woff2;base64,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) format('woff2')}
+</style>
+<style id="glide-css">
+:root{--shine-t:2.8s}
+/* dock icons lift on hover: an invisible bridge keeps the pointer inside, so they cannot flicker */
+.dk::before{content:"";position:absolute;inset:-6px -6px -14px}
+@media (prefers-reduced-motion:reduce){.cta::after,.btn-g::after,.watch::after{display:none}.gc-b,.gc-x{transition-duration:.01ms!important}}
+/* cursor: arrow + one-line tag that names whatever is under it */
+.has-cursor,.has-cursor *{cursor:none!important}
+.gc{position:fixed;inset:0;z-index:99999;pointer-events:none;opacity:0;transition:opacity .4s ease}
+.gc.on{opacity:1}
+.gc-a,.gc-t{position:absolute;left:0;top:0;will-change:transform}
+.gc-a svg{display:block;margin:-3px 0 0 -3px;transform-origin:3px 3px;filter:drop-shadow(0 3px 6px rgba(0,30,110,.55));transition:transform .5s var(--ease)}
+.gc-b{margin:28px 0 0 20px;padding:7px 13px;border-radius:10px;overflow:hidden;color:#fff;white-space:nowrap;background:var(--lit);text-shadow:0 1px 0 rgba(0,24,90,.45);box-shadow:inset 0 1px 0 rgba(255,255,255,.42),inset 0 -8px 12px -8px rgba(0,28,110,.65),0 12px 26px -12px rgba(0,98,255,.75);transition:width .55s var(--ease),transform .6s var(--ease),border-radius .6s var(--ease),filter .5s ease}
+.gc-m{position:absolute;left:0;top:0;margin:0;width:max-content;visibility:hidden;transition:none}
+.gc-x{transition:opacity .14s ease,transform .35s var(--ease)}
+.gc-x b{display:block;font-size:12px;font-weight:600;line-height:1.4}
+.gc.swap .gc-x{opacity:0;transform:translateY(4px)}
+.gc.hov .gc-a svg{transform:scale(1.18) rotate(-8deg)}
+.gc.hov .gc-t .gc-b{transform:translate3d(6px,5px,0) scale(1.05);border-radius:14px;filter:brightness(1.1)}
+.gc.down .gc-a svg{transform:scale(.86)}
+.gc.down .gc-t .gc-b{transform:scale(.94)}
+</style>
+<style id="card-css">
+/* Now Showing + footer: one rectangle in the site's glass style. Video pinned to one side, its inner edge melts away */
+.latest{position:relative;padding:clamp(56px,8vw,112px) 0}
+.lcard{position:relative;isolation:isolate;overflow:hidden;display:grid;grid-template-columns:minmax(0,1.55fr) minmax(0,1fr);align-items:center;min-height:clamp(440px,64vh,620px);border-radius:clamp(24px,3vw,36px);border:1px solid var(--line-2);background:radial-gradient(52% 70% at 82% 55%,rgba(0,98,255,.2),transparent 72%),var(--metal);box-shadow:inset 0 1px 0 rgba(255,255,255,.12),0 40px 80px -44px rgba(0,0,0,.95)}
+#lcard{cursor:pointer}
+.lv{position:absolute;inset:0;z-index:-1}
+.js .lv[data-rv].in{animation:lvIn 1.4s ease backwards}
+.lv-media{position:absolute;inset:0 auto 0 0;width:68%;overflow:hidden;-webkit-mask-image:linear-gradient(270deg,transparent 0%,rgba(0,0,0,.35) 16%,rgba(0,0,0,.8) 34%,#000 54%,#000 100%);mask-image:linear-gradient(270deg,transparent 0%,rgba(0,0,0,.35) 16%,rgba(0,0,0,.8) 34%,#000 54%,#000 100%)}
+.ly{will-change:transform}
+.ly-bg{position:absolute;inset:-5%}
+.lv-media video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transform:scale(1.14);transition:opacity .9s ease,transform 2.6s var(--ease);pointer-events:none}
+#latestVid:not(.ready){opacity:0}
+.lv.in .lv-media video{transform:none}
+.lt{grid-column:2;position:relative;z-index:2;padding:clamp(28px,4vw,56px) clamp(24px,4vw,56px) clamp(28px,4vw,56px) 0}
+.lt .h2{font-size:clamp(2.6rem,4.6vw,4.4rem);text-align:left}
+.chips{display:flex;flex-wrap:wrap;gap:10px;margin:26px 0 0}
+.lt-watch{position:absolute;z-index:3;left:clamp(18px,2.6vw,36px);bottom:clamp(18px,2.6vw,36px)}
+/* footer card: mirrored, video on the right */
+.fcard{grid-template-columns:minmax(0,1fr) minmax(0,1.55fr);min-height:clamp(400px,56vh,560px)}
+.fcard .lv-media{inset:0 0 0 auto;-webkit-mask-image:linear-gradient(90deg,transparent 0%,rgba(0,0,0,.35) 16%,rgba(0,0,0,.8) 34%,#000 54%,#000 100%);mask-image:linear-gradient(90deg,transparent 0%,rgba(0,0,0,.35) 16%,rgba(0,0,0,.8) 34%,#000 54%,#000 100%)}
+.foot-l{grid-column:1;position:relative;z-index:2;display:flex;flex-direction:column;align-items:flex-start;padding:clamp(28px,4.5vw,64px)}
+.foot-name{font-size:clamp(2.8rem,5.4vw,5rem)}
+@media (max-width:900px){
+  .lcard{--vh:clamp(250px,70vw,420px);display:block;min-height:0;padding-bottom:clamp(24px,6vw,36px)}
+  .lv-media,.fcard .lv-media{inset:0 0 auto 0;width:auto;height:var(--vh);-webkit-mask-image:linear-gradient(180deg,#000 0%,#000 56%,rgba(0,0,0,.5) 80%,transparent 100%);mask-image:linear-gradient(180deg,#000 0%,#000 56%,rgba(0,0,0,.5) 80%,transparent 100%)}
+  .lt,.foot-l{padding:calc(var(--vh) - 56px) clamp(20px,5.5vw,32px) 0}
+  .lt .h2{font-size:clamp(2.4rem,11vw,3.4rem)}
+  /* optical centre sits a little above the geometric centre: the Watch pill rests in the middle of the picture */
+  .lt-watch{left:50%;top:calc(var(--vh)*.46);bottom:auto;translate:-50% -50%}
+}
+/* ---- type, touch, safe areas, origin ---- */
+body{font-kerning:normal;font-feature-settings:"kern","liga","calt";font-optical-sizing:auto;font-size-adjust:from-font}
+.h2,.foot-name{text-wrap:balance}
+.hero-h{max-width:30ch;margin-inline:auto}
+.sub,.chip,.copy,.foot-nav{letter-spacing:.012em}
+.sub{text-wrap:pretty}
+.so-num,.p-t,.copy,.wf-bar{font-variant-numeric:tabular-nums lining-nums}
+.links a,.foot-nav a{display:inline-flex;align-items:center;min-height:44px}
+.cta-sm{--h:44px}
+.w-disc .ic{margin-left:.1em}
+.wrap{padding-inline:max(var(--pad),env(safe-area-inset-left),env(safe-area-inset-right))}
+.nav{padding-inline:max(16px,env(safe-area-inset-left),env(safe-area-inset-right));padding-top:max(18px,env(safe-area-inset-top))}
+.nav.scrolled{padding-top:max(12px,env(safe-area-inset-top))}
+.hero-c{padding-bottom:calc(clamp(112px,17svh,170px) + env(safe-area-inset-bottom))}
+.drawer{transform-origin:top right}
+.modal{padding:max(clamp(12px,3vw,32px),env(safe-area-inset-top)) max(clamp(12px,3vw,32px),env(safe-area-inset-right)) max(clamp(12px,3vw,32px),env(safe-area-inset-bottom)) max(clamp(12px,3vw,32px),env(safe-area-inset-left))}
+.m-box{transform:scale(.55)}
+.modal.open .m-box{transform:none}
+/* Telegram: lit brand blue like the buttons, always */
+.dk[aria-label=Telegram],.dock.docked .dk[aria-label=Telegram]{color:#fff;background:var(--lit);box-shadow:inset 0 1px 0 rgba(255,255,255,.45),inset 0 -6px 10px -6px rgba(0,28,110,.65),0 8px 18px -8px rgba(0,98,255,.75)}
+.dk[aria-label=Telegram]:hover,.dk[aria-label=Telegram]:focus-visible{background:var(--lit);filter:brightness(1.14)}
+/* ---- round 2 ---- */
+.foot-eyebrow{white-space:nowrap;text-transform:none;letter-spacing:.02em;font-size:.92rem}
+.fcard .lv-media video{transform-origin:50% 100%}
+.fcard .lv.in .lv-media video{transform:scale(1.1)}
+@media (max-width:900px){
+  .lcard{--vh:clamp(300px,92vw,540px);display:flex;flex-direction:column;padding-bottom:clamp(36px,9vw,52px)}
+  .lv-media,.fcard .lv-media{-webkit-mask-image:linear-gradient(180deg,#000 0%,#000 36%,rgba(0,0,0,.85) 50%,rgba(0,0,0,.6) 64%,rgba(0,0,0,.32) 78%,rgba(0,0,0,.1) 91%,transparent 100%);mask-image:linear-gradient(180deg,#000 0%,#000 36%,rgba(0,0,0,.85) 50%,rgba(0,0,0,.6) 64%,rgba(0,0,0,.32) 78%,rgba(0,0,0,.1) 91%,transparent 100%)}
+  .lt-watch{order:-1;position:static;translate:none;padding:calc(var(--vh) - 72px) clamp(20px,5.5vw,32px) 0}
+  #lcard .lt{padding-top:clamp(26px,6vw,36px)}
+  .foot-l{padding-top:calc(var(--vh) - 72px)}
+  .foot-name{font-size:clamp(3.6rem,18vw,5.4rem)}
+}
+/* ---- round 3 ---- */
+@media (max-width:900px){
+  .lcard{align-items:stretch}
+  .lt,.foot-l{width:100%;text-align:center}
+  .foot-l{align-items:center}
+  .lt .h2{text-align:center}
+  .chips,.lt-watch{justify-content:center}
+  .lt-watch{display:flex}
+  .wf-panel{overflow:hidden;touch-action:pan-y}
+  .wf-track{touch-action:pan-y;will-change:transform}
+}
+</style>
+<style id="mobile-fix">
+/* section titles: one finish everywhere (soft white-to-steel fill, balanced lines) */
+.h2 .sp-c,.so-h .sp-c{padding-bottom:.1em;margin-bottom:-.1em;background:linear-gradient(180deg,#fff 35%,#a3b3d1 100%);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;color:transparent}
+.h2,.so-h,.wf-title{text-wrap:balance}
+
+/* footer on tablets and phones: the old 46% width cap is lifted, everything shares one centre line */
+@media (max-width:900px){
+  .fcard{background:radial-gradient(80% 32% at 50% 82%,rgba(0,98,255,.17),transparent 72%),var(--metal)}
+  /* the picture melts into the card over its lower two thirds, so the name never sits on a hard edge */
+  .fcard .lv-media{-webkit-mask-image:linear-gradient(180deg,#000 0%,#000 24%,rgba(0,0,0,.9) 36%,rgba(0,0,0,.7) 48%,rgba(0,0,0,.46) 60%,rgba(0,0,0,.24) 72%,rgba(0,0,0,.08) 86%,transparent 100%);mask-image:linear-gradient(180deg,#000 0%,#000 24%,rgba(0,0,0,.9) 36%,rgba(0,0,0,.7) 48%,rgba(0,0,0,.46) 60%,rgba(0,0,0,.24) 72%,rgba(0,0,0,.08) 86%,transparent 100%)}
+  .foot-l{max-width:none;width:100%;align-items:center;text-align:center;padding-inline:clamp(20px,6vw,32px)}
+  .foot-name{margin-top:18px;font-size:clamp(3rem,15.5vw,4.6rem);line-height:.98}
+  .foot-cta{margin-top:28px}
+  .foot-bar{align-items:center;text-align:center;gap:6px;margin-top:28px;padding:16px 0 calc(32px + env(safe-area-inset-bottom))}
+  .foot-nav{justify-content:center;gap:0 22px}
+}
+
+/* phones: one steady gap (--sy) before every section, one scale for every title */
+@media (max-width:700px){
+  :root{--sy:clamp(56px,15vw,72px)}
+  .latest{padding:calc(var(--sy)*.55) 0 0}
+  .sec{padding:var(--sy) 0 0}
+  .so-pin{min-height:0;padding:var(--sy) var(--pad) calc(12px + env(safe-area-inset-bottom))}
+  .wf{padding:var(--sy) 0}
+  .foot-top{padding-top:var(--sy)}
+  .h2,.lt .h2,.so .so-h{font-size:clamp(2.15rem,9.8vw,2.8rem);line-height:1.06;letter-spacing:-.034em}
+  .sh{margin-bottom:clamp(26px,7vw,34px)}
+  .sub{margin-top:12px;font-size:.98rem;line-height:1.55;max-width:30ch}
+  .more{margin-top:28px}
+  .wf-head{gap:12px;margin-bottom:24px}
+  .wf-title{font-size:clamp(1.7rem,7.8vw,2.2rem)}
+  .wf-pill{font-size:.74rem;letter-spacing:.16em}
+}
+</style>
+<style id="latest-fix">
+/* Latest Work: two-line title and chips on one left edge. Only the Watch button opens the player. */
+#lcard{cursor:auto}
+.lt{width:max-content;max-width:100%}
+.lt .h2{display:grid;justify-items:start;font-size:clamp(3.2rem,6.2vw,5.8rem);line-height:.9;letter-spacing:-.045em;text-align:left}
+.lt .h2 .sp-w{display:block;text-align:left}
+.lt .chips{justify-content:flex-start;margin-top:clamp(22px,2.4vw,30px)}
+@media (min-width:901px){.lt{justify-self:start}}
+@media (max-width:900px){
+  .lt{align-self:center}
+  .lt .h2{font-size:clamp(3.2rem,17vw,4.6rem);line-height:.92}
+  .lt .chips{margin-top:22px}
+}
+</style>
+<style id="player-fix">
+/* ---- video player: floating glass dock, lit play disc, slow auto-hide ---- */
+.player{border-radius:22px;box-shadow:0 40px 90px -40px rgba(0,0,0,.95),0 0 0 1px rgba(255,255,255,.06)}
+.player::before{content:"";position:absolute;inset:auto 0 0 0;height:46%;z-index:1;pointer-events:none;background:linear-gradient(0deg,rgba(3,5,9,.8),rgba(3,5,9,.3) 55%,transparent);transition:opacity .35s ease}
+.p-big,.p-ctl{z-index:3}
+.p-big{width:84px;height:84px;background:var(--lit);box-shadow:inset 0 1px 0 rgba(255,255,255,.45),inset 0 -10px 16px -8px rgba(0,28,110,.65),0 0 0 8px rgba(255,255,255,.06),0 22px 50px -14px rgba(0,98,255,.8)}
+.p-big .ic{margin-left:.1em}
+.p-ctl{left:clamp(10px,2vw,18px);right:clamp(10px,2vw,18px);bottom:clamp(10px,2vw,18px);gap:10px;padding:7px 14px 7px 7px;border:1px solid rgba(255,255,255,.1);background:linear-gradient(180deg,rgba(42,47,60,.6),rgba(11,13,18,.74));box-shadow:inset 0 1px 0 rgba(255,255,255,.14),0 20px 40px -18px rgba(0,0,0,.9);-webkit-backdrop-filter:blur(22px) saturate(170%);backdrop-filter:blur(22px) saturate(170%);transition:opacity .35s ease,transform .45s var(--ease)}
+.p-b{width:38px;height:38px;color:#cfd6e3;transition:background .25s,color .25s,transform .35s var(--bounce)}
+.p-b:hover{color:#fff}
+.p-b:active{transform:scale(.9)}
+#pPP{width:44px;height:44px;color:#fff;background:var(--lit);box-shadow:inset 0 1px 0 rgba(255,255,255,.45),inset 0 -6px 10px -6px rgba(0,28,110,.65),0 8px 18px -8px rgba(0,98,255,.7)}
+#pPP:hover{background:var(--lit);filter:brightness(1.12)}
+.p-t.d{color:#7f8897}
+.p-seek{height:28px}
+.p-seek::before,.p-seek i{transition:height .25s var(--ease)}
+.p-seek:hover::before,.p-seek:hover i{height:6px}
+.p-fill{background:linear-gradient(90deg,#3d86ff,#7db0ff);box-shadow:0 0 14px rgba(61,134,255,.55)}
+.p-fill::after{width:14px;height:14px;margin-top:-7px;right:-7px;box-shadow:0 2px 8px rgba(0,0,0,.5),0 0 0 4px rgba(61,134,255,.3)}
+/* idle: nothing moves for a moment and the whole UI melts away slowly; it fades back quickly */
+.player.idle{cursor:none}
+.player.idle::before{opacity:0;transition:opacity 1.6s ease}
+.player.idle .p-ctl{opacity:0;transform:translateY(12px);pointer-events:none;transition:opacity 1.4s ease,transform 1.6s var(--ease)}
+body:has(.player.idle) .gc.on{opacity:0;transition-duration:1.4s}
+.player:fullscreen{border-radius:0;border:0}
+.player:fullscreen,.player:fullscreen *{cursor:auto!important}
+.player:fullscreen.idle,.player:fullscreen.idle *{cursor:none!important}
+</style>
+<style>@font-face {
+  font-family: Satoshi-Variable;
+  src: url(https://ahmadfakheri.ir/shared/fonts/Satoshi-Variable.ttf) format("truetype");
+}
+.text-title-l[data-v-b8f6e3be] {
+  font-size: 18px;
+  font-weight: 600;
+  line-height: 32px;
+  font-family: Satoshi-Variable, sans-serif;
+}
+.text-title[data-v-b8f6e3be] {
+  font-size: 15px;
+  font-weight: 500;
+  line-height: 24px;
+  font-family: Satoshi-Variable, sans-serif;
+}
+.text-subtitle[data-v-b8f6e3be] {
+  font-size: 14px;
+  font-weight: 400;
+  line-height: 24px;
+  font-family: Satoshi-Variable, sans-serif;
+}
+.text-label-bold[data-v-b8f6e3be] {
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 24px;
+  font-family: Satoshi-Variable, sans-serif;
+}
+.text-label-medium[data-v-b8f6e3be] {
+  font-size: 13px;
+  font-weight: 500;
+  line-height: 24px;
+  font-family: Satoshi-Variable, sans-serif;
+}
+.text-regular[data-v-b8f6e3be] {
+  font-size: 13px;
+  font-weight: 400;
+  line-height: 24px;
+  font-family: Satoshi-Variable, sans-serif;
+}
+.text-small-text[data-v-b8f6e3be] {
+  font-size: 12px;
+  font-weight: 400;
+  line-height: 20px;
+  font-family: Satoshi-Variable, sans-serif;
+}
+.base-button[data-v-b8f6e3be] {
+  display: flex;
+  align-items: center;
+  max-width: 250px;
+  padding: 7px 16px 9px;
+  border-radius: 4px;
+  transition: all linear 0.3s;
+  justify-content: center;
+  cursor: pointer;
+  gap: 10px;
+  white-space: nowrap;
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 24px;
+  font-family: Satoshi-Variable, sans-serif;
+}
+.base-button--full-width[data-v-b8f6e3be] {
+  width: 100%;
+}
+.base-button--small[data-v-b8f6e3be] {
+  padding-top: 3px;
+  padding-bottom: 5px;
+}
+.base-button--primary[data-v-b8f6e3be] {
+  color: #FFF;
+  background: #46465D;
+  border: 1px solid #46465D;
+}
+.base-button--primary[data-v-b8f6e3be]:hover {
+  background: #38384C;
+  border: 1px solid #38384C;
+}
+.base-button--primary[data-v-b8f6e3be]:active {
+  background: #2A2A3C;
+  border: 1px solid #2A2A3C;
+}
+.base-button--primary.base-button--disabled[data-v-b8f6e3be] {
+  background: #9595A3;
+  border: 1px solid #9595A3;
+  cursor: default;
+}
+.base-button--secondary[data-v-b8f6e3be] {
+  color: #2A2A3C;
+  background: #FFF;
+  border: 1px solid #D9D9DD;
+}
+.base-button--secondary[data-v-b8f6e3be]:hover {
+  background: #F1F1F3;
+  border: 1px solid #D9D9DD;
+}
+.base-button--secondary[data-v-b8f6e3be]:active {
+  background: #D9D9DD;
+  border: 1px solid #D9D9DD;
+}
+.base-button--secondary.base-button--disabled[data-v-b8f6e3be] {
+  color: #53536A;
+  background: #9595A3;
+  border: 1px solid #9595A3;
+  cursor: default;
+}
+</style><style>@font-face {
+  font-family: Satoshi-Variable;
+  src: url(https://ahmadfakheri.ir/shared/fonts/Satoshi-Variable.ttf) format("truetype");
+}
+.text-title-l[data-v-4211a050] {
+  font-size: 18px;
+  font-weight: 600;
+  line-height: 32px;
+  font-family: Satoshi-Variable, sans-serif;
+}
+.text-title[data-v-4211a050] {
+  font-size: 15px;
+  font-weight: 500;
+  line-height: 24px;
+  font-family: Satoshi-Variable, sans-serif;
+}
+.text-subtitle[data-v-4211a050] {
+  font-size: 14px;
+  font-weight: 400;
+  line-height: 24px;
+  font-family: Satoshi-Variable, sans-serif;
+}
+.text-label-bold[data-v-4211a050] {
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 24px;
+  font-family: Satoshi-Variable, sans-serif;
+}
+.text-label-medium[data-v-4211a050] {
+  font-size: 13px;
+  font-weight: 500;
+  line-height: 24px;
+  font-family: Satoshi-Variable, sans-serif;
+}
+.text-regular[data-v-4211a050] {
+  font-size: 13px;
+  font-weight: 400;
+  line-height: 24px;
+  font-family: Satoshi-Variable, sans-serif;
+}
+.text-small-text[data-v-4211a050] {
+  font-size: 12px;
+  font-weight: 400;
+  line-height: 20px;
+  font-family: Satoshi-Variable, sans-serif;
+}
+.notification__header[data-v-4211a050] {
+  padding: 15px;
+}
+.notification__content[data-v-4211a050] {
+  padding: 24px;
+  text-align: center;
+}
+.notification__title[data-v-4211a050] {
+  display: flex;
+  flex-flow: row nowrap;
+  align-items: center;
+  min-height: 24px;
+  margin-top: 24px;
+  margin-bottom: 8px;
+  color: #D53951;
+  white-space: nowrap;
+  gap: 6px;
+  justify-content: center;
+  font-size: 18px;
+  font-weight: 600;
+  line-height: 32px;
+  font-family: Satoshi-Variable, sans-serif;
+}
+.notification-title__hostname[data-v-4211a050] {
+  display: inline-block;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.notification__description[data-v-4211a050] {
+  margin: 8px 0 16px;
+  font-weight: 500;
+  opacity: 0.8;
+  font-size: 14px;
+  font-weight: 400;
+  line-height: 24px;
+  font-family: Satoshi-Variable, sans-serif;
+}
+.notification__action[data-v-4211a050]:not(:last-child) {
+  margin-bottom: 8px;
+}
+</style></head>
+
+<body>
+
+<!-- icon sprite -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"></path></symbol>
+  <symbol id="i-down" viewBox="0 0 24 24"><path d="M12 5v14M6 13l6 6 6-6"></path></symbol>
+  <symbol id="i-chev" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"></path></symbol>
+  <symbol id="i-play" viewBox="0 0 24 24"><path d="M8 5.5v13a1 1 0 0 0 1.5.86l10.5-6.5a1 1 0 0 0 0-1.72L9.5 4.64A1 1 0 0 0 8 5.5z"></path></symbol>
+  <symbol id="i-pause" viewBox="0 0 24 24"><rect x="6" y="5" width="4" height="14" rx="1"></rect><rect x="14" y="5" width="4" height="14" rx="1"></rect></symbol>
+  <symbol id="i-vol" viewBox="0 0 24 24"><path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5z"></path><path d="M15.5 9a4 4 0 0 1 0 6M18 6.5a7.5 7.5 0 0 1 0 11"></path></symbol>
+  <symbol id="i-mute" viewBox="0 0 24 24"><path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5z"></path><path d="m16 9.5 5 5M21 9.5l-5 5"></path></symbol>
+  <symbol id="i-fs" viewBox="0 0 24 24"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"></path></symbol>
+  <symbol id="i-x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"></path></symbol>
+  <symbol id="i-eye" viewBox="0 0 24 24"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"></path><circle cx="12" cy="12" r="3"></circle></symbol>
+  <symbol id="i-chat" viewBox="0 0 24 24"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"></path></symbol>
+  <symbol id="i-arrow-ur" viewBox="0 0 24 24"><path d="M7 7h10v10M7 17 17 7"></path></symbol>
+  <symbol id="i-send" viewBox="0 0 24 24"><path d="m22 2-7 20-4-9-9-4Z"></path><path d="M22 2 11 13"></path></symbol>
+  <symbol id="i-grid" viewBox="0 0 24 24"><rect width="7" height="7" x="3" y="3" rx="1.5"></rect><rect width="7" height="7" x="14" y="3" rx="1.5"></rect><rect width="7" height="7" x="14" y="14" rx="1.5"></rect><rect width="7" height="7" x="3" y="14" rx="1.5"></rect></symbol>
+  <symbol id="b-tg" viewBox="0 0 24 24"><path d="M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0a12 12 0 0 0-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z"></path></symbol>
+  <symbol id="b-ig" viewBox="0 0 24 24"><path d="M7.0301.084c-1.2768.0602-2.1487.264-2.911.5634-.7888.3075-1.4575.72-2.1228 1.3877-.6652.6677-1.075 1.3368-1.3802 2.127-.2954.7638-.4956 1.6365-.552 2.914-.0564 1.2775-.0689 1.6882-.0626 4.947.0062 3.2586.0206 3.6671.0825 4.9473.061 1.2765.264 2.1482.5635 2.9107.308.7889.72 1.4573 1.388 2.1228.6679.6655 1.3365 1.0743 2.1285 1.38.7632.295 1.6361.4961 2.9134.552 1.2773.056 1.6884.069 4.9462.0627 3.2578-.0062 3.668-.0207 4.9478-.0814 1.28-.0607 2.147-.2652 2.9098-.5633.7889-.3086 1.4578-.72 2.1228-1.3881.665-.6682 1.0745-1.3378 1.3795-2.1284.2957-.7632.4966-1.636.552-2.9124.056-1.2809.0692-1.6898.063-4.948-.0063-3.2583-.021-3.6668-.0817-4.9465-.0607-1.2797-.264-2.1487-.5633-2.9117-.3084-.7889-.72-1.4568-1.3876-2.1228C21.2982 1.33 20.628.9208 19.8378.6165 19.074.321 18.2017.1197 16.9244.0645 15.6471.0093 15.236-.005 11.977.0014 8.718.0076 8.31.0215 7.0301.0839m.1402 21.6932c-1.17-.0509-1.8053-.2453-2.2287-.408-.5606-.216-.96-.4771-1.3819-.895-.422-.4178-.6811-.8186-.9-1.378-.1644-.4234-.3624-1.058-.4171-2.228-.0595-1.2645-.072-1.6442-.079-4.848-.007-3.2037.0053-3.583.0607-4.848.05-1.169.2456-1.805.408-2.2282.216-.5613.4762-.96.895-1.3816.4188-.4217.8184-.6814 1.3783-.9003.423-.1651 1.0575-.3614 2.227-.4171 1.2655-.06 1.6447-.072 4.848-.079 3.2033-.007 3.5835.005 4.8495.0608 1.169.0508 1.8053.2445 2.228.408.5608.216.96.4754 1.3816.895.4217.4194.6816.8176.9005 1.3787.1653.4217.3617 1.056.4169 2.2263.0602 1.2655.0739 1.645.0796 4.848.0058 3.203-.0055 3.5834-.061 4.848-.051 1.17-.245 1.8055-.408 2.2294-.216.5604-.4763.96-.8954 1.3814-.419.4215-.8181.6811-1.3783.9-.4224.1649-1.0577.3617-2.2262.4174-1.2656.0595-1.6448.072-4.8493.079-3.2045.007-3.5825-.006-4.848-.0608M16.953 5.5864A1.44 1.44 0 1 0 18.39 4.144a1.44 1.44 0 0 0-1.437 1.4424M5.8385 12.012c.0067 3.4032 2.7706 6.1557 6.173 6.1493 3.4026-.0065 6.157-2.7701 6.1506-6.1733-.0065-3.4032-2.771-6.1565-6.174-6.1498-3.403.0067-6.156 2.771-6.1496 6.1738M8 12.0077a4 4 0 1 1 4.008 3.9921A3.9996 3.9996 0 0 1 8 12.0077"></path></symbol>
+  <symbol id="b-yt" viewBox="0 0 24 24"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"></path></symbol>
+  <symbol id="b-x" viewBox="0 0 24 24"><path d="M14.234 10.162 22.977 0h-2.072l-7.591 8.824L7.251 0H.258l9.168 13.343L.258 24H2.33l8.016-9.318L16.749 24h6.993zm-2.837 3.299-.929-1.329L3.076 1.56h3.182l5.965 8.532.929 1.329 7.754 11.09h-3.182z"></path></symbol>
+</svg>
+
+<!-- ============================ NAV ============================ -->
+<header class="nav" id="nav">
+  <div class="nav-in">
+    <a class="brand" href="https://ahmadfakheri.ir/#home" aria-label="Ahmad Fakheri, back to top">
+      <span class="avatar" data-i="AF"><img src="./Ahmad Fakheri_files/prof.png" alt="" width="44" height="44" onerror="this.remove()"></span>
+      <span class="brand-name">Ahmad Fakheri</span>
+    </a>
+
+    <nav class="links" id="links" aria-label="Main">
+      <span class="ind" id="ind" aria-hidden="true" style="width: 83px; transform: translateX(5px); opacity: 1;"></span>
+      <a href="https://ahmadfakheri.ir/#home" data-k="home" class="on">Home</a>
+      <a href="https://ahmadfakheri.ir/#works" data-k="works">Works</a>
+      <a href="https://ahmadfakheri.ir/#skills" data-k="skills">Skills</a>
+    </nav>
+
+    <div class="nav-r">
+      <a class="cta cta-sm" href="https://t.me/Ahmad_fakheri87" target="_blank" rel="noopener">
+        <svg class="ic"><use href="#i-send"></use></svg><span class="bt">Get in touch</span>
+      </a>
+      <button class="burger glass" id="burger" aria-label="Open menu" aria-expanded="false" aria-controls="drawer"><i></i><i></i></button>
+    </div>
+
+    <div class="drawer glass" id="drawer">
+      <a href="https://ahmadfakheri.ir/#home" data-k="home" class="on">Home</a>
+      <a href="https://ahmadfakheri.ir/#works" data-k="works">Works</a>
+      <a href="https://ahmadfakheri.ir/#skills" data-k="skills">Skills</a>
+    </div>
+  </div>
+</header>
+
+<main>
+<!-- ============================ HERO ============================ -->
+<section class="hero" id="home" data-sec="home" style="--hp: 0.000;">
+  <div class="hero-media"><video disableremoteplayback="" id="heroVid" muted="" loop="" playsinline="" autoplay="" preload="auto" disablepictureinpicture="" aria-hidden="true" data-cur="asset/desktop.mp4" src="asset/desktop.mp4"></video></div>
+  <div class="hero-shade"></div>
+  <div class="hero-dim"></div>
+
+  <div class="hero-c">
+    <h1 class="hero-h kin in" data-kin="" style="--d: 300ms; --st: 34.6ms;" aria-label="Where creativity meets Motion"><span class="mw" aria-hidden="true"><span class="mc" style="--i: 0;">W</span><span class="mc" style="--i: 1;">h</span><span class="mc" style="--i: 2;">e</span><span class="mc" style="--i: 3;">r</span><span class="mc" style="--i: 4;">e</span></span> <span class="mw" aria-hidden="true"><span class="mc" style="--i: 5;">c</span><span class="mc" style="--i: 6;">r</span><span class="mc" style="--i: 7;">e</span><span class="mc" style="--i: 8;">a</span><span class="mc" style="--i: 9;">t</span><span class="mc" style="--i: 10;">i</span><span class="mc" style="--i: 11;">v</span><span class="mc" style="--i: 12;">i</span><span class="mc" style="--i: 13;">t</span><span class="mc" style="--i: 14;">y</span></span> <span class="mw" aria-hidden="true"><span class="mc" style="--i: 15;">m</span><span class="mc" style="--i: 16;">e</span><span class="mc" style="--i: 17;">e</span><span class="mc" style="--i: 18;">t</span><span class="mc" style="--i: 19;">s</span></span> <span class="acc"><span class="mw" aria-hidden="true"><span class="mc" style="--i: 20; --j: 0; color: rgb(170, 205, 255);">M</span><span class="mc" style="--i: 21; --j: 1; color: rgb(142, 186, 255);">o</span><span class="mc" style="--i: 22; --j: 2; color: rgb(114, 166, 255);">t</span><span class="mc" style="--i: 23; --j: 3; color: rgb(86, 147, 255);">i</span><span class="mc" style="--i: 24; --j: 4; color: rgb(58, 127, 255);">o</span><span class="mc" style="--i: 25; --j: 5; color: rgb(30, 108, 255);">n</span></span></span></h1>
+
+    <div class="hero-btns in" data-rv="" style="--d:1100ms">
+      <a class="cta" href="https://t.me/Ahmad_fakheri87" target="_blank" rel="noopener">
+        <svg class="ic"><use href="#i-chat"></use></svg><span class="bt">Let's talk</span>
+      </a>
+      <a class="btn-g" href="https://ahmadfakheri.ir/#works"><span class="bt">See works</span></a>
+    </div>
+  </div>
+</section>
+
+<!-- ============================ LATEST WORK ============================ -->
+<section class="latest" id="latest" data-sec="latest">
+  <div class="wrap">
+    <div class="lcard" id="lcard">
+      <div class="lv" data-rv="">
+        <div class="lv-media"><div class="ly ly-bg"><video disableremoteplayback="" id="latestVid" muted="" loop="" playsinline="" autoplay="" preload="auto" disablepictureinpicture="" tabindex="-1" aria-hidden="true" src="uploads/v/0388b6385373233083dcce33.mp4" class="ready"></video></div></div>
+      </div>
+      <div class="lt">
+        <h2 class="h2" data-split="" style="--d: 200ms; --st: 30.0ms;" aria-label="Latest Work"><span class="sp-w" aria-hidden="true"><span class="sp-c" style="--i: 0;">L</span><span class="sp-c" style="--i: 1;">a</span><span class="sp-c" style="--i: 2;">t</span><span class="sp-c" style="--i: 3;">e</span><span class="sp-c" style="--i: 4;">s</span><span class="sp-c" style="--i: 5;">t</span></span> <span class="sp-w" aria-hidden="true"><span class="sp-c" style="--i: 6;">W</span><span class="sp-c" style="--i: 7;">o</span><span class="sp-c" style="--i: 8;">r</span><span class="sp-c" style="--i: 9;">k</span></span></h2>
+        <div class="chips" data-rv="" style="--d:450ms">
+          <span class="chip glass" id="latestTag">videography</span>
+          <span class="chip glass ok"><i></i><span id="latestStatus">Completed</span></span>
+        </div>
+      </div>
+      <div class="lt-watch">
+        <button class="watch" id="watchBtn" type="button" data-rv="" style="--d:700ms">
+          <span class="w-disc"><i class="w-ring"></i><i class="w-ring"></i><svg class="ic fill"><use href="#i-play"></use></svg></span>
+          <span class="bt">Watch</span>
+        </button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================ SELECTED WORKS ============================ -->
+<section class="sec works" id="works" data-sec="works">
+  <div class="wrap">
+    <div class="sh">
+      <h2 class="h2" data-split="" aria-label="Selected Works" style="--st: 30.0ms;"><span class="sp-w" aria-hidden="true"><span class="sp-c" style="--i: 0;">S</span><span class="sp-c" style="--i: 1;">e</span><span class="sp-c" style="--i: 2;">l</span><span class="sp-c" style="--i: 3;">e</span><span class="sp-c" style="--i: 4;">c</span><span class="sp-c" style="--i: 5;">t</span><span class="sp-c" style="--i: 6;">e</span><span class="sp-c" style="--i: 7;">d</span></span> <span class="sp-w" aria-hidden="true"><span class="sp-c" style="--i: 8;">W</span><span class="sp-c" style="--i: 9;">o</span><span class="sp-c" style="--i: 10;">r</span><span class="sp-c" style="--i: 11;">k</span><span class="sp-c" style="--i: 12;">s</span></span></h2>
+      <p class="sub" data-rv="" style="--d:300ms">Hover a project to preview it, click to watch.</p>
+    </div>
+    <div class="grid" id="grid"><article class="card" tabindex="0" role="button" aria-label="Watch Infinity-view" data-rv="" style="--d: 0ms;"><img src="./Ahmad Fakheri_files/31f90b37c3471b1f4d01a03c.jpg" alt="Infinity-view thumbnail" loading="lazy" onerror="this.remove()"><video disableremoteplayback="" muted="" loop="" playsinline="" preload="none" aria-hidden="true"></video><span class="card-bar"><i></i></span><div class="card-cap"><div><h3>Infinity-view</h3><p>SaaS animation</p></div><span class="card-play"><svg class="ic fill"><use href="#i-play"></use></svg></span></div></article><article class="card" tabindex="0" role="button" aria-label="Watch SaaS animation" data-rv="" style="--d: 110ms;"><img src="./Ahmad Fakheri_files/2f52aa603340ec93d0cdbd34.jpg" alt="SaaS animation thumbnail" loading="lazy" onerror="this.remove()"><video disableremoteplayback="" muted="" loop="" playsinline="" preload="none" aria-hidden="true"></video><span class="card-bar"><i></i></span><div class="card-cap"><div><h3>SaaS animation</h3><p>SaaS animation</p></div><span class="card-play"><svg class="ic fill"><use href="#i-play"></use></svg></span></div></article><article class="card" tabindex="0" role="button" aria-label="Watch Gifting SaaS explainer" data-rv="" style="--d: 220ms;"><img src="./Ahmad Fakheri_files/a871dea8561af3b6ba016106.jpg" alt="Gifting SaaS explainer thumbnail" loading="lazy" onerror="this.remove()"><video disableremoteplayback="" muted="" loop="" playsinline="" preload="none" aria-hidden="true"></video><span class="card-bar"><i></i></span><div class="card-cap"><div><h3>Gifting SaaS explainer</h3><p>SaaS animation</p></div><span class="card-play"><svg class="ic fill"><use href="#i-play"></use></svg></span></div></article><article class="card" tabindex="0" role="button" aria-label="Watch Architect medical" data-rv="" style="--d: 0ms;"><img src="./Ahmad Fakheri_files/fdb1ce30c36a8ac16c7de999.jpg" alt="Architect medical thumbnail" loading="lazy" onerror="this.remove()"><video disableremoteplayback="" muted="" loop="" playsinline="" preload="none" aria-hidden="true"></video><span class="card-bar"><i></i></span><div class="card-cap"><div><h3>Architect medical</h3><p>Motion Graphics</p></div><span class="card-play"><svg class="ic fill"><use href="#i-play"></use></svg></span></div></article><article class="card" tabindex="0" role="button" aria-label="Watch Bmaster" data-rv="" style="--d: 110ms;"><img src="./Ahmad Fakheri_files/599f8b244a532188a6bd5fbb.jpg" alt="Bmaster thumbnail" loading="lazy" onerror="this.remove()"><video disableremoteplayback="" muted="" loop="" playsinline="" preload="none" aria-hidden="true"></video><span class="card-bar"><i></i></span><div class="card-cap"><div><h3>Bmaster</h3><p>SaaS animation</p></div><span class="card-play"><svg class="ic fill"><use href="#i-play"></use></svg></span></div></article><article class="card" tabindex="0" role="button" aria-label="Watch SaaS explainer" data-rv="" style="--d: 220ms;"><img src="./Ahmad Fakheri_files/a31abf7a3f6ea0b74680e858.jpg" alt="SaaS explainer thumbnail" loading="lazy" onerror="this.remove()"><video disableremoteplayback="" muted="" loop="" playsinline="" preload="none" aria-hidden="true"></video><span class="card-bar"><i></i></span><div class="card-cap"><div><h3>SaaS explainer</h3><p>SaaS animation</p></div><span class="card-play"><svg class="ic fill"><use href="#i-play"></use></svg></span></div></article><article class="card" tabindex="0" role="button" aria-label="Watch SaaS animation" data-rv="" style="--d: 0ms;"><img src="./Ahmad Fakheri_files/49933ba6dce9435581987477.jpg" alt="SaaS animation thumbnail" loading="lazy" onerror="this.remove()"><video disableremoteplayback="" muted="" loop="" playsinline="" preload="none" aria-hidden="true"></video><span class="card-bar"><i></i></span><div class="card-cap"><div><h3>SaaS animation</h3><p>SaaS animation</p></div><span class="card-play"><svg class="ic fill"><use href="#i-play"></use></svg></span></div></article><article class="card" tabindex="0" role="button" aria-label="Watch VSL editing" data-rv="" style="--d: 110ms;"><img src="./Ahmad Fakheri_files/ca1bf97dc74cbc8a82346454.jpg" alt="VSL editing thumbnail" loading="lazy" onerror="this.remove()"><video disableremoteplayback="" muted="" loop="" playsinline="" preload="none" aria-hidden="true"></video><span class="card-bar"><i></i></span><div class="card-cap"><div><h3>VSL editing</h3><p>Motion Graphics</p></div><span class="card-play"><svg class="ic fill"><use href="#i-play"></use></svg></span></div></article><article class="card" tabindex="0" role="button" aria-label="Watch youtube intro animation" data-rv="" style="--d: 220ms;"><img src="./Ahmad Fakheri_files/57a9045be81501ce44858d8a.jpg" alt="youtube intro animation thumbnail" loading="lazy" onerror="this.remove()"><video disableremoteplayback="" muted="" loop="" playsinline="" preload="none" aria-hidden="true"></video><span class="card-bar"><i></i></span><div class="card-cap"><div><h3>youtube intro animation</h3><p>Motion Graphics</p></div><span class="card-play"><svg class="ic fill"><use href="#i-play"></use></svg></span></div></article><article class="card xtra" tabindex="0" role="button" aria-label="Watch VSL motion graphic" style="--k: 0;"><img src="./Ahmad Fakheri_files/7c8afda781b22ad7bc259513.jpg" alt="VSL motion graphic thumbnail" loading="lazy" onerror="this.remove()"><video disableremoteplayback="" muted="" loop="" playsinline="" preload="none" aria-hidden="true"></video><span class="card-bar"><i></i></span><div class="card-cap"><div><h3>VSL motion graphic</h3><p>VSL</p></div><span class="card-play"><svg class="ic fill"><use href="#i-play"></use></svg></span></div></article><article class="card xtra" tabindex="0" role="button" aria-label="Watch Creativity Block" style="--k: 1;"><img src="./Ahmad Fakheri_files/8283e2c5ec8434935bc05c19.jpg" alt="Creativity Block thumbnail" loading="lazy" onerror="this.remove()"><video disableremoteplayback="" muted="" loop="" playsinline="" preload="none" aria-hidden="true"></video><span class="card-bar"><i></i></span><div class="card-cap"><div><h3>Creativity Block</h3><p>videography</p></div><span class="card-play"><svg class="ic fill"><use href="#i-play"></use></svg></span></div></article><article class="card xtra" tabindex="0" role="button" aria-label="Watch Saas Animation" style="--k: 2;"><img src="./Ahmad Fakheri_files/93227d26cd3a48149b4e7c5c.jpg" alt="Saas Animation thumbnail" loading="lazy" onerror="this.remove()"><video disableremoteplayback="" muted="" loop="" playsinline="" preload="none" aria-hidden="true"></video><span class="card-bar"><i></i></span><div class="card-cap"><div><h3>Saas Animation</h3><p>SaaS animation</p></div><span class="card-play"><svg class="ic fill"><use href="#i-play"></use></svg></span></div></article><article class="card xtra" tabindex="0" role="button" aria-label="Watch Documentery editing style" style="--k: 3;"><img src="./Ahmad Fakheri_files/0ee4774ab548d5bac31b389d.jpg" alt="Documentery editing style thumbnail" loading="lazy" onerror="this.remove()"><video disableremoteplayback="" muted="" loop="" playsinline="" preload="none" aria-hidden="true"></video><span class="card-bar"><i></i></span><div class="card-cap"><div><h3>Documentery editing style</h3><p>Documentary</p></div><span class="card-play"><svg class="ic fill"><use href="#i-play"></use></svg></span></div></article><article class="card xtra" tabindex="0" role="button" aria-label="Watch Motion Up" style="--k: 4;"><img src="./Ahmad Fakheri_files/f5e71c0b4157de5a4f3ea35b.jpg" alt="Motion Up thumbnail" loading="lazy" onerror="this.remove()"><video disableremoteplayback="" muted="" loop="" playsinline="" preload="none" aria-hidden="true"></video><span class="card-bar"><i></i></span><div class="card-cap"><div><h3>Motion Up</h3><p>Logo motion</p></div><span class="card-play"><svg class="ic fill"><use href="#i-play"></use></svg></span></div></article><article class="card xtra" tabindex="0" role="button" aria-label="Watch Wave course logo animation" style="--k: 5;"><img src="./Ahmad Fakheri_files/6db2fcc56252db868e9c4148.jpg" alt="Wave course logo animation thumbnail" loading="lazy" onerror="this.remove()"><video disableremoteplayback="" muted="" loop="" playsinline="" preload="none" aria-hidden="true"></video><span class="card-bar"><i></i></span><div class="card-cap"><div><h3>Wave course logo animation</h3><p>Logo motion</p></div><span class="card-play"><svg class="ic fill"><use href="#i-play"></use></svg></span></div></article><article class="card xtra" tabindex="0" role="button" aria-label="Watch Documentary animation" style="--k: 6;"><img src="./Ahmad Fakheri_files/cf0674ce13fefdf62998d129.jpg" alt="Documentary animation thumbnail" loading="lazy" onerror="this.remove()"><video disableremoteplayback="" muted="" loop="" playsinline="" preload="none" aria-hidden="true"></video><span class="card-bar"><i></i></span><div class="card-cap"><div><h3>Documentary animation</h3><p>Documentary</p></div><span class="card-play"><svg class="ic fill"><use href="#i-play"></use></svg></span></div></article><article class="card xtra" tabindex="0" role="button" aria-label="Watch Elon musk edit" style="--k: 7;"><img src="./Ahmad Fakheri_files/1ded6214f5e9be712277840d.jpg" alt="Elon musk edit thumbnail" loading="lazy" onerror="this.remove()"><video disableremoteplayback="" muted="" loop="" playsinline="" preload="none" aria-hidden="true"></video><span class="card-bar"><i></i></span><div class="card-cap"><div><h3>Elon musk edit</h3><p>Edit</p></div><span class="card-play"><svg class="ic fill"><use href="#i-play"></use></svg></span></div></article><article class="card xtra" tabindex="0" role="button" aria-label="Watch VSL animation" style="--k: 8;"><img src="./Ahmad Fakheri_files/fd97ffb9d07ea6e5782d5569.jpg" alt="VSL animation thumbnail" loading="lazy" onerror="this.remove()"><video disableremoteplayback="" muted="" loop="" playsinline="" preload="none" aria-hidden="true"></video><span class="card-bar"><i></i></span><div class="card-cap"><div><h3>VSL animation</h3><p>Motion Graphics</p></div><span class="card-play"><svg class="ic fill"><use href="#i-play"></use></svg></span></div></article><article class="card xtra" tabindex="0" role="button" aria-label="Watch Gerami SaaS animation" style="--k: 9;"><img src="./Ahmad Fakheri_files/6c9d932076dca5353ae0a80b.jpg" alt="Gerami SaaS animation thumbnail" loading="lazy" onerror="this.remove()"><video disableremoteplayback="" muted="" loop="" playsinline="" preload="none" aria-hidden="true"></video><span class="card-bar"><i></i></span><div class="card-cap"><div><h3>Gerami SaaS animation</h3><p>SaaS animation</p></div><span class="card-play"><svg class="ic fill"><use href="#i-play"></use></svg></span></div></article><article class="card xtra" tabindex="0" role="button" aria-label="Watch VSL long form animation" style="--k: 10;"><img src="./Ahmad Fakheri_files/5f26bb8e6666336d3b2cdad7.jpg" alt="VSL long form animation thumbnail" loading="lazy" onerror="this.remove()"><video disableremoteplayback="" muted="" loop="" playsinline="" preload="none" aria-hidden="true"></video><span class="card-bar"><i></i></span><div class="card-cap"><div><h3>VSL long form animation</h3><p>Motion Graphics</p></div><span class="card-play"><svg class="ic fill"><use href="#i-play"></use></svg></span></div></article><article class="card xtra" tabindex="0" role="button" aria-label="Watch 3D SaaS animation" style="--k: 11;"><img src="./Ahmad Fakheri_files/c714b2749f62579dcb06c0a1.jpg" alt="3D SaaS animation thumbnail" loading="lazy" onerror="this.remove()"><video disableremoteplayback="" muted="" loop="" playsinline="" preload="none" aria-hidden="true"></video><span class="card-bar"><i></i></span><div class="card-cap"><div><h3>3D SaaS animation</h3><p>SaaS animation</p></div><span class="card-play"><svg class="ic fill"><use href="#i-play"></use></svg></span></div></article></div>
+    <div class="more">
+      <button class="btn-g btn-sm" id="moreBtn" type="button" aria-expanded="false">
+        <span class="bt">See more</span><svg class="ic"><use href="#i-chev"></use></svg>
+      </button>
+    </div>
+  </div>
+</section>
+
+<!-- ============================ SKILLS (orbit) ============================ -->
+<section class="so" id="skills" data-sec="skills" aria-label="Skills">
+  <div class="so-pin">
+    <header class="so-hd">
+      <h2 class="so-h" data-split="" aria-label="Skills" style="--st: 30.0ms;"><span class="sp-w" aria-hidden="true"><span class="sp-c" style="--i: 0;">S</span><span class="sp-c" style="--i: 1;">k</span><span class="sp-c" style="--i: 2;">i</span><span class="sp-c" style="--i: 3;">l</span><span class="sp-c" style="--i: 4;">l</span><span class="sp-c" style="--i: 5;">s</span></span></h2>
+    </header>
+    <div class="so-stage" tabindex="0" role="group" aria-label="Skills orbit. Scroll over it, or use the arrow keys, to move between items.">
+      <div class="so-glow" aria-hidden="true"></div>
+      <div class="so-ring">
+        <svg class="so-orb" viewBox="0 0 100 100" aria-hidden="true"><circle class="so-trk" cx="50" cy="50" r="38"></circle><circle class="so-arc" cx="50" cy="50" r="38"></circle></svg>
+      <button type="button" class="so-n" aria-label="5+ years in motion design"><span class="so-f"><span class="so-c"><span class="so-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M8 2v4M16 2v4"></path><rect width="18" height="18" x="3" y="4" rx="2"></rect><path d="M3 10h18"></path></svg></span><span class="so-nm">Experience</span></span></span></button><button type="button" class="so-n" aria-label="70+ projects completed"><span class="so-f"><span class="so-c"><span class="so-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 20a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-7.9a2 2 0 0 1-1.69-.9L9.6 3.9A2 2 0 0 0 7.93 3H4a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2Z"></path></svg></span><span class="so-nm">Projects</span></span></span></button><button type="button" class="so-n" aria-label="200+ minutes of motion graphics"><span class="so-f"><span class="so-c"><span class="so-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect width="18" height="18" x="3" y="3" rx="2"></rect><path d="M7 3v18M3 7.5h4M3 12h18M3 16.5h4M17 3v18M17 7.5h4M17 16.5h4"></path></svg></span><span class="so-nm">Runtime</span></span></span></button><button type="button" class="so-n" aria-label="After Effects, primary tool"><span class="so-f"><span class="so-c"><span class="so-ic"><b class="so-mo">Ae</b></span><span class="so-nm">After Effects</span></span></span></button><button type="button" class="so-n" aria-label="Blender, working knowledge"><span class="so-f"><span class="so-c"><span class="so-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16Z"></path><path d="m3.3 7 8.7 5 8.7-5M12 22V12"></path></svg></span><span class="so-nm">Blender</span></span></span></button><button type="button" class="so-n" aria-label="Premiere Pro, advanced"><span class="so-f"><span class="so-c"><span class="so-ic"><b class="so-mo">Pr</b></span><span class="so-nm">Premiere Pro</span></span></span></button><button type="button" class="so-n" aria-label="Sound Design, proficient"><span class="so-f"><span class="so-c"><span class="so-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12h2M20 12h2M6 8v8M10 5v14M14 8v8M18 10v4"></path></svg></span><span class="so-nm">Sound Design</span></span></span></button></div>
+      <div class="so-p" aria-hidden="true"></div>
+    </div>
+    <div class="so-live" aria-live="polite" aria-atomic="true"></div>
+    <div class="so-ft">
+      <span class="so-hint"><span class="h-m">Scroll over the orbit to explore</span><span class="h-t">Swipe or tap to explore</span></span>
+    </div>
+  </div>
+</section>
+
+<!-- ============================ WORKFLOW ============================ -->
+<section class="wf" id="workflow" data-sec="workflow" aria-label="Workflow">
+  <div class="wrap">
+    <div class="wf-head">
+      <div class="wf-pill" id="wfPill">PHASE 01</div>
+      <div class="wf-title" id="wfTitle">Client Briefing</div>
+    </div>
+
+    <div class="wf-panel" id="wfPanel" role="group" aria-label="Workflow timeline" tabindex="-1">
+      <div class="wf-track" id="wfTrack">
+        <div class="wf-grid"></div>
+
+        <div class="wf-cti" id="wfCti" aria-hidden="true" style="transform: translate3d(18px, 0px, 0px);">
+          <svg viewBox="0 0 30 34">
+            <defs>
+              <lineargradient id="wfA" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#6aa5ff"></stop><stop offset="1" stop-color="#0d4fff"></stop></lineargradient>
+              <lineargradient id="wfB" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3a82ff"></stop><stop offset="1" stop-color="#0a3fe0"></stop></lineargradient>
+            </defs>
+            <path d="M3.5 0h23A3.5 3.5 0 0 1 30 3.5v17.2L15 34 0 20.7V3.5A3.5 3.5 0 0 1 3.5 0Z" fill="url(#wfA)"></path>
+            <path d="M4.5 3h21a1.5 1.5 0 0 1 1.5 1.5v14.6L15 29.6 3 19.1V4.5A1.5 1.5 0 0 1 4.5 3Z" fill="url(#wfB)"></path>
+          </svg>
+        </div>
+
+        <div class="wf-bar on" style="top:170px;left:0%;width:6%" data-step="1" data-full="Client Briefing">Brief</div>
+        <div class="wf-bar" style="top:120px;left:6%;width:8%" data-step="2" data-full="Visual Strategy">Strategy</div>
+        <div class="wf-bar" style="top:220px;left:14%;width:12%" data-step="3" data-full="Concept Art">Concept</div>
+        <div class="wf-bar" style="top:170px;left:26%;width:15%" data-step="4" data-full="Storyboard Draft">Storyboard</div>
+        <div class="wf-bar" style="top:220px;left:41%;width:12%" data-step="5" data-full="Asset Design">Design</div>
+        <div class="wf-bar" style="top:120px;left:53%;width:25%" data-step="6" data-full="Scene Animation">Animation</div>
+        <div class="wf-bar" style="top:220px;left:78%;width:5%" data-step="7" data-full="Music Sync">Sync</div>
+        <div class="wf-bar" style="top:270px;left:83%;width:10%" data-step="8" data-full="SFX Engineering">SFX</div>
+        <div class="wf-bar" style="top:170px;left:93%;width:7%" data-step="9" data-full="Final Export">Export</div>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<!-- ============================ FOOTER ============================ -->
+<footer class="foot" id="contact" data-sec="foot">
+  <div class="foot-top"><div class="wrap">
+  <div class="lcard fcard">
+    <div class="lv foot-v" data-rv=""><div class="lv-media"><video disableremoteplayback="" id="footVid" muted="" loop="" playsinline="" preload="none" aria-hidden="true"></video></div></div>
+    <div class="foot-l">
+      <p class="foot-eyebrow" data-rv="">Motion Designer</p>
+      <p class="foot-name kin" data-kin="" style="--d: 100ms; --st: 62ms;" aria-label="Ahmad Fakheri"><span class="mw" aria-hidden="true"><span class="mc" style="--i: 0;">A</span><span class="mc" style="--i: 1;">h</span><span class="mc" style="--i: 2;">m</span><span class="mc" style="--i: 3;">a</span><span class="mc" style="--i: 4;">d</span></span> <span class="mw" aria-hidden="true"><span class="mc" style="--i: 5;">F</span><span class="mc" style="--i: 6;">a</span><span class="mc" style="--i: 7;">k</span><span class="mc" style="--i: 8;">h</span><span class="mc" style="--i: 9;">e</span><span class="mc" style="--i: 10;">r</span><span class="mc" style="--i: 11;">i</span></span></p>
+      <div class="foot-cta" data-rv="" style="--d:700ms">
+        <a class="cta cta-lg" href="https://t.me/Ahmad_fakheri87" target="_blank" rel="noopener">
+          <svg class="ic"><use href="#i-send"></use></svg><span class="bt">Get in touch</span>
+        </a>
+      </div>
+    </div>
+  </div>
+</div></div>
+  <div class="wrap">
+    <div class="foot-bar">
+      <p class="copy">© <span id="yr">2026</span> Ahmad Fakheri. All rights reserved.</p>
+      <nav class="foot-nav" aria-label="Footer">
+        <a href="https://ahmadfakheri.ir/#home">Home</a><a href="https://ahmadfakheri.ir/#works">Works</a><a href="https://ahmadfakheri.ir/#skills">Skills</a>
+      </nav>
+    </div>
+  </div>
+</footer>
+
+<!-- social dock: hover changes only the colour -->
+<div class="dock-w" id="dockW" style="transform: translate3d(-50%, 0px, 0px);">
+  <nav class="dock glass" id="dock" aria-label="Social links">
+    <a class="dk" style="--bc:#0062ff" href="https://t.me/Ahmad_fakheri87" target="_blank" rel="noopener" aria-label="Telegram"><svg viewBox="0 0 24 24"><use href="#b-tg"></use></svg></a>
+    <a class="dk" style="--bc:#ff4d79" href="https://instagram.com/Ahmad_fakheri87" target="_blank" rel="noopener" aria-label="Instagram"><svg viewBox="0 0 24 24"><use href="#b-ig"></use></svg></a>
+    <a class="dk" style="--bc:#ff2d3d" href="https://www.youtube.com/@Ahmad_Fakheri" target="_blank" rel="noopener" aria-label="YouTube"><svg viewBox="0 0 24 24"><use href="#b-yt"></use></svg></a>
+    <a class="dk" style="--bc:#ffffff" href="https://x.com/AhmadFakherii" target="_blank" rel="noopener" aria-label="X"><svg viewBox="0 0 24 24"><use href="#b-x"></use></svg></a>
+  </nav>
+</div>
+
+<!-- video modal -->
+<div class="modal" id="modal" role="dialog" aria-modal="true" aria-label="Video player" aria-hidden="true">
+  <div class="m-back" data-close=""></div>
+  <div class="m-box">
+    <button class="m-x" type="button" data-close="" aria-label="Close player"><svg class="ic"><use href="#i-x"></use></svg></button>
+    <div class="player paused" id="player" style="--p: 0%;">
+      <video disableremoteplayback="" id="mv" playsinline="" preload="metadata"></video>
+      <button class="p-big" id="pBig" type="button" aria-label="Play"><svg class="ic fill"><use href="#i-play"></use></svg></button>
+      <div class="p-ctl glass">
+        <button class="p-b" id="pPP" type="button" aria-label="Play or pause"><svg class="ic fill"><use href="#i-play"></use></svg></button>
+        <span class="p-t" id="pCur">0:00</span>
+        <div class="p-seek" id="pSeek" role="slider" tabindex="0" aria-label="Seek" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><i class="p-buf"></i><i class="p-fill"></i></div>
+        <span class="p-t d" id="pDur">0:00</span>
+        <button class="p-b p-vol" id="pMute" type="button" aria-label="Mute"><svg class="ic"><use href="#i-vol"></use></svg></button>
+        <button class="p-b" id="pFs" type="button" aria-label="Fullscreen"><svg class="ic"><use href="#i-fs"></use></svg></button>
+      </div>
+    </div>
+    <div class="m-info">
+      <div><h3 id="mT"></h3><p id="mD"></p></div>
+      <ul class="m-meta" id="mM"></ul>
+    </div>
+  </div>
+</div>
+
+<script>
+/* =====================================================================
+   CONFIG — edit here
+   ===================================================================== */
+const CONFIG = {
+  hero: { desktop: 'asset/desktop.mp4', mobile: 'asset/mobile.mp4' },
+  footerVideo: 'asset/Footer.mp4',
+
+  /* "Latest Work" block. Point src at your newest piece. It loops on its own, no poster, no controls. */
+  latest: {
+    src: 'long-form/1.mp4',
+    title: 'Latest Work',
+    tag: 'SaaS Animation',
+    status: 'Completed',
+    desc: 'My most recent project: a SaaS product animation, designed and animated frame by frame in After Effects.',
+    category: 'SaaS Animation', time: '', software: 'Ae'
+  },
+
+  /* Selected Works: the first 9 show at once, "See more" reveals the rest.
+     Optional: preview:'path/to/short-clip.mp4' for a lighter hover preview. */
+  works: [
+    { title: 'Agency Motion Design', desc: 'VSL long-form motion design.',            cat: 'Motion Graphics', time: '7 Days', soft: 'Ae' },
+    { title: 'VSL Motion Graphic',   desc: 'Motion graphics for a VSL agency.',       cat: 'Motion Graphics', time: '3 Days', soft: 'Ae' },
+    { title: 'Logo Motion Intro',    desc: 'Intro logo motion for an After Effects course.', cat: 'Animation', time: '2 Days', soft: 'Ae' },
+    { title: 'VSL Motion Graphic',   desc: 'Narrative-driven motion graphics.',       cat: 'Motion Graphics', time: '4 Days', soft: 'Ae' },
+    ...Array.from({ length: 16 }, (_, i) => ({
+      title: 'Documentary Edit ' + String(i + 1).padStart(2, '0'),
+      desc: 'Narrative-driven editing style.', cat: 'Documentary', time: '4 Days', soft: 'Ae'
+    }))
+  ].map((w, i) => ({ src: 'long-form/' + (i + 1) + '.mp4', thumb: 'long-thumbnail/' + (i + 1) + '.png', ...w })),
+
+  initialCount: 9
+};
+
+/* =====================================================================
+   ADMIN HOOK-UP (added): the site reads data/site.json written by /admin.
+   If that file is missing or broken, the defaults above are used, so the site never breaks.
+   ===================================================================== */
+const siteReady = (async () => {
+  try {
+    const ctl = new AbortController(), timer = setTimeout(() => ctl.abort(), 3000);
+    const res = await fetch('data/site.json', { cache: 'no-cache', signal: ctl.signal });
+    clearTimeout(timer);
+    if (!res.ok) return;
+    const d = await res.json();
+    if (!d || !Array.isArray(d.works)) return;
+    const okPath = p => typeof p === 'string' && /^[\w.\/-]+$/.test(p) && p.indexOf('..') < 0;
+    const str = v => (typeof v === 'string' ? v : '');
+    const works = d.works.filter(w => w && !w.hidden && okPath(w.src)).map(w => ({
+      src: w.src, thumb: okPath(w.thumb) ? w.thumb : '', preview: okPath(w.preview) ? w.preview : '',
+      title: str(w.title), desc: str(w.desc), cat: str(w.cat), time: str(w.time), soft: str(w.soft)
+    }));
+    if (works.length) CONFIG.works = works;
+    if (d.initialCount > 0) CONFIG.initialCount = d.initialCount | 0;
+    const L = d.latest;
+    if (L && okPath(L.src)) Object.assign(CONFIG.latest, {
+      src: L.src, title: str(L.title), desc: str(L.desc), tag: str(L.tag), status: str(L.status),
+      category: str(L.category), time: str(L.time), software: str(L.software)
+    });
+  } catch (e) { /* keep the embedded defaults */ }
+})();
+
+siteReady.then(() => {
+'use strict';
+const $ = (s, r = document) => r.querySelector(s);
+const $$ = (s, r = document) => [...r.querySelectorAll(s)];
+const clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x));
+const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const icon = (id, cls = '') => '<svg class="ic ' + cls + '"><use href="#' + id + '"/></svg>';
+const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+
+/* ---------------------------------------------------------------
+   Text splitting: every letter becomes a span (words never break)
+   --------------------------------------------------------------- */
+function split(root) {
+  let i = 0;
+  const label = root.textContent.replace(/\s+/g, ' ').trim();
+  const walk = n => [...n.childNodes].forEach(c => {
+    if (c.nodeType === 3) {
+      const frag = document.createDocumentFragment();
+      c.textContent.split(/(\s+)/).forEach(part => {
+        if (!part) return;
+        if (/^\s+$/.test(part)) { frag.appendChild(document.createTextNode(' ')); return; }
+        const w = document.createElement('span');
+        w.className = 'sp-w'; w.setAttribute('aria-hidden', 'true');
+        [...part].forEach(ch => {
+          const s = document.createElement('span');
+          s.className = 'sp-c'; s.style.setProperty('--i', i++); s.textContent = ch;
+          w.appendChild(s);
+        });
+        frag.appendChild(w);
+      });
+      c.replaceWith(frag);
+    } else if (c.nodeType === 1) walk(c);
+  });
+  walk(root);
+  root.setAttribute('aria-label', label);
+  root.style.setProperty('--st', Math.min(30, 760 / Math.max(i, 1)).toFixed(1) + 'ms');
+}
+$$('[data-split]').forEach(split);
+
+/* Hero line: letters rise out of a mask. The accent word gets a blue gradient,
+   set per letter (a CSS background-clip would break on animated letters). */
+function splitKin(root) {
+  let i = 0;
+  const label = root.textContent.replace(/\s+/g, ' ').trim();
+  const walk = n => [...n.childNodes].forEach(c => {
+    if (c.nodeType === 3) {
+      const frag = document.createDocumentFragment();
+      c.textContent.split(/(\s+)/).forEach(part => {
+        if (!part) return;
+        if (/^\s+$/.test(part)) { frag.appendChild(document.createTextNode(' ')); return; }
+        const w = document.createElement('span');
+        w.className = 'mw'; w.setAttribute('aria-hidden', 'true');
+        [...part].forEach(ch => {
+          const s = document.createElement('span');
+          s.className = 'mc'; s.style.setProperty('--i', i++); s.textContent = ch;
+          w.appendChild(s);
+        });
+        frag.appendChild(w);
+      });
+      c.replaceWith(frag);
+    } else if (c.nodeType === 1) walk(c);
+  });
+  walk(root);
+  root.setAttribute('aria-label', label);
+  root.style.setProperty('--st', Math.min(40, 900 / Math.max(i, 1)).toFixed(1) + 'ms');
+  const acc = $$('.acc .mc', root), from = [170, 205, 255], to = [30, 108, 255];
+  acc.forEach((el, k) => {
+    const t = acc.length > 1 ? k / (acc.length - 1) : 0;
+    el.style.setProperty('--j', k);
+    el.style.color = 'rgb(' + from.map((v, n) => Math.round(v + (to[n] - v) * t)).join(',') + ')';
+  });
+}
+$$('[data-kin]').forEach(splitKin);
+$$('.foot-name').forEach(el => el.style.setProperty('--st', '62ms'));
+
+/* reveal when scrolled into view */
+const io = new IntersectionObserver(es => es.forEach(e => {
+  if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
+}), { threshold: .25, rootMargin: '0px 0px -6% 0px' });
+const startReveals = () => $$('[data-split],[data-rv],[data-kin]').forEach(el => io.observe(el));
+(document.fonts && document.fonts.ready
+  ? Promise.race([document.fonts.ready, new Promise(r => setTimeout(r, 900))])
+  : Promise.resolve()).then(startReveals);
+
+/* ---------------------------------------------------------------
+   Smooth scroll to sections (the orbit drives scroll itself,
+   so the page has no global scroll-behavior)
+   --------------------------------------------------------------- */
+function goTo(id) {
+  const t = id === '#home' ? null : $(id);
+  const y = t ? t.getBoundingClientRect().top + scrollY - (id === '#works' ? 40 : 0) : 0;
+  if (window.__glide && !reduce) window.__glide.to(y); else scrollTo({ top: y, behavior: reduce ? 'auto' : 'smooth' });
+}
+const NAV_KEY = { '#home': 'home', '#works': 'works', '#skills': 'skills' };
+document.addEventListener('click', e => {
+  const a = e.target.closest('a[href^="#"]');
+  if (!a || a.getAttribute('href') === '#') return;
+  e.preventDefault();
+  const id = a.getAttribute('href');
+  if (NAV_KEY[id]) lockNav(NAV_KEY[id]);   /* the nav pill goes straight to the target, no hopping on the way */
+  goTo(id); closeDrawer();
+});
+
+/* ---------------------------------------------------------------
+   Hero video: one file per device, paused when off screen
+   --------------------------------------------------------------- */
+const hv = $('#heroVid');
+const mobileMq = matchMedia('(max-width:820px), (max-aspect-ratio:1/1)');
+function pickHero() {
+  const src = mobileMq.matches ? CONFIG.hero.mobile : CONFIG.hero.desktop;
+  if (hv.dataset.cur === src) return;
+  hv.dataset.cur = src; hv.src = src; hv.play().catch(() => {});
+}
+pickHero(); mobileMq.addEventListener('change', pickHero);
+new IntersectionObserver(es => es.forEach(e => {
+  if (e.isIntersecting) hv.play().catch(() => {}); else hv.pause();
+}), { threshold: 0 }).observe($('#home'));
+
+/* ---------------------------------------------------------------
+   Latest work
+   --------------------------------------------------------------- */
+const L = CONFIG.latest, lv = $('#latestVid');
+lv.muted = true; lv.loop = true; lv.controls = false; lv.src = L.src;
+const lvReady = () => lv.classList.add('ready');
+lv.addEventListener('loadeddata', lvReady); if (lv.readyState >= 2) lvReady();
+$('#latestTag').textContent = L.tag;
+$('#latestStatus').textContent = L.status;
+let lvIn = false;
+new IntersectionObserver(es => es.forEach(e => {
+  const was = lvIn; lvIn = e.isIntersecting;
+  if (lvIn && !modalOpen) {
+    if (!was) { try { lv.currentTime = 0; } catch (_) {} } /* every time it comes into view it starts from the beginning */
+    lv.play().catch(() => {});
+  } else lv.pause();
+}), { threshold: .25 }).observe(lv);
+
+/* Attention nudge. Every few seconds, at random, the layers drift like a camera following the Watch button
+   (the button stays put, in the middle of the picture on mobile). Touch or hover reverses it from where it is. */
+(() => {
+  const card = $('#lcard'), btn = $('#watchBtn'); if (!card || !btn || reduce) return;
+  const bg = card.querySelector('.ly-bg'), tx = card.querySelector('.lt'), mq = matchMedia('(max-width:900px)');
+  let run = [], t = 0, calm = false, done = false;
+  const stop = () => run.forEach(a => a.playState === 'running' && a.reverse());
+  const calmFor = ms => { calm = true; stop(); clearTimeout(calmFor.t); calmFor.t = setTimeout(() => { calm = false; }, ms); };
+  const nudge = () => {
+    if (!done && lvIn && !modalOpen && !calm && !document.hidden) {
+      const o = { duration: 2200, easing: 'cubic-bezier(.65,0,.35,1)' }, d = mq.matches ? 16 : 10;
+      const drift = (el, k) => el.animate([{ transform: 'none' }, { transform: `translate3d(${-d * k}px,${-d * .6 * k}px,0)`, offset: .45 }, { transform: `translate3d(${d * .5 * k}px,${d * .4 * k}px,0)`, offset: .75 }, { transform: 'none' }], o);
+      run = [drift(bg, 1), drift(tx, .5), btn.animate([{ transform: 'scale(1)' }, { transform: 'scale(1.07)', offset: .45 }, { transform: 'scale(1)' }], o)];
+    }
+    t = setTimeout(nudge, 4500 + Math.random() * 5000);
+  };
+  t = setTimeout(nudge, 3500);
+  card.addEventListener('pointerenter', e => e.pointerType === 'mouse' && calmFor(4000));
+  card.addEventListener('pointerdown', () => calmFor(8000));
+  card.addEventListener('focusin', () => calmFor(8000));
+  btn.addEventListener('click', () => { done = true; stop(); });
+})();
+
+/* ---------------------------------------------------------------
+   Selected works grid
+   --------------------------------------------------------------- */
+const grid = $('#grid'), moreBtn = $('#moreBtn');
+CONFIG.works.forEach((w, i) => {
+  const c = document.createElement('article');
+  c.className = 'card' + (i >= CONFIG.initialCount ? ' xtra' : '');
+  c.tabIndex = 0; c.setAttribute('role', 'button'); c.setAttribute('aria-label', 'Watch ' + w.title);
+  if (i < CONFIG.initialCount) { c.setAttribute('data-rv', ''); c.style.setProperty('--d', (i % 3) * 110 + 'ms'); }
+  else c.style.setProperty('--k', i - CONFIG.initialCount);
+  c.innerHTML =
+    '<img src="' + esc(w.thumb) + '" alt="' + esc(w.title) + ' thumbnail" loading="lazy" onerror="this.remove()">' +
+    '<video disableremoteplayback muted loop playsinline preload="none" aria-hidden="true"></video>' +
+    '<span class="card-bar"><i></i></span>' +
+    '<div class="card-cap"><div><h3>' + esc(w.title) + '</h3><p>' + esc(w.cat) + '</p></div><span class="card-play">' + icon('i-play', 'fill') + '</span></div>';
+  const v = $('video', c);
+  const warm = () => { if (!v.src) v.src = w.preview || w.src; };
+  c.addEventListener('pointerenter', e => {
+    if (e.pointerType !== 'mouse') return;
+    warm(); v.currentTime = 0; c.classList.add('hot'); v.play().catch(() => {});
+  });
+  c.addEventListener('pointerleave', () => {
+    c.classList.remove('hot');
+    setTimeout(() => { if (!c.classList.contains('hot')) { v.pause(); } }, 450);
+  });
+  v.addEventListener('timeupdate', () => { if (v.currentTime > 6) v.currentTime = 0; }); /* previews loop the first 6 seconds */
+  c.addEventListener('click', () => openModal(w, c));
+  c.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); openModal(w, c); } });
+  grid.appendChild(c);
+});
+if (CONFIG.works.length <= CONFIG.initialCount) moreBtn.parentNode.remove();
+moreBtn.addEventListener('click', () => {
+  const open = !grid.classList.contains('open');
+  const before = moreBtn.getBoundingClientRect().top;
+  grid.classList.toggle('open', open);
+  moreBtn.setAttribute('aria-expanded', open);
+  $('.bt', moreBtn).textContent = open ? 'Show less' : 'See more';
+  scrollBy(0, moreBtn.getBoundingClientRect().top - before); /* keep the button where the finger is */
+});
+
+/* ---------------------------------------------------------------
+   Video modal with its own player
+   --------------------------------------------------------------- */
+const modal = $('#modal'), mv = $('#mv'), player = $('#player');
+const pPP = $('#pPP'), pBig = $('#pBig'), pCur = $('#pCur'), pDur = $('#pDur'), pSeek = $('#pSeek'), pMute = $('#pMute'), pFs = $('#pFs');
+let modalOpen = false, opener = null, idleT = 0;
+const fmt = s => { s = Math.max(0, Math.floor(s || 0)); return Math.floor(s / 60) + ':' + String(s % 60).padStart(2, '0'); };
+
+function openModal(w, from) {
+  opener = from || document.activeElement;
+  $('#mT').textContent = w.title; $('#mD').textContent = w.desc || '';
+  $('#mM').innerHTML = [['Category', w.cat || w.category], ['Time', w.time], ['Software', w.soft || w.software]]
+    .filter(m => m[1]).map(m => '<li class="glass"><small>' + m[0] + '</small>' + esc(m[1]) + '</li>').join('');
+  mv.src = w.src; mv.load();
+  { /* origin-aware: the player grows out of the thing that was pressed */
+    const src = (opener && opener !== document.body && opener.getBoundingClientRect) ? opener : $('#watchBtn'), box = $('.m-box'), f = src.getBoundingClientRect();
+    box.style.transformOrigin = (f.left + f.width / 2 - box.offsetLeft) + 'px ' + (f.top + f.height / 2 - box.offsetTop) + 'px'; }
+  modal.classList.add('open'); modal.setAttribute('aria-hidden', 'false');
+  document.body.classList.add('lock'); modalOpen = true;
+  lv.pause();
+  mv.play().catch(() => {});
+  setTimeout(() => $('.m-x').focus({ preventScroll: true }), 50);
+}
+function closeModal() {
+  if (!modalOpen) return;
+  modalOpen = false; mv.pause();
+  modal.classList.remove('open'); modal.setAttribute('aria-hidden', 'true');
+  document.body.classList.remove('lock');
+  setTimeout(() => { if (!modalOpen) { mv.removeAttribute('src'); mv.load(); } }, 450);
+  if (lvIn) lv.play().catch(() => {});
+  if (opener && opener.focus) opener.focus({ preventScroll: true });
+}
+$$('[data-close]', modal).forEach(b => b.addEventListener('click', closeModal));
+$('#watchBtn').addEventListener('click', e => openModal({
+  src: L.src, title: L.title, desc: L.desc, cat: L.category, time: L.time, soft: L.software }, e.currentTarget));
+
+const toggle = () => (mv.paused ? mv.play() : mv.pause());
+mv.addEventListener('click', toggle); pPP.addEventListener('click', toggle); pBig.addEventListener('click', toggle);
+const sync = () => {
+  const p = mv.paused;
+  player.classList.toggle('paused', p);
+  pPP.innerHTML = icon(p ? 'i-play' : 'i-pause', 'fill');
+  pPP.setAttribute('aria-label', p ? 'Play' : 'Pause');
+};
+['play', 'pause', 'ended'].forEach(ev => mv.addEventListener(ev, sync));
+mv.addEventListener('loadedmetadata', () => { pDur.textContent = fmt(mv.duration); });
+mv.addEventListener('timeupdate', () => {
+  if (!mv.duration) return;
+  const p = mv.currentTime / mv.duration * 100;
+  player.style.setProperty('--p', p + '%'); pCur.textContent = fmt(mv.currentTime);
+  pSeek.setAttribute('aria-valuenow', Math.round(p));
+});
+mv.addEventListener('progress', () => {
+  if (mv.buffered.length && mv.duration) player.style.setProperty('--b', mv.buffered.end(mv.buffered.length - 1) / mv.duration * 100 + '%');
+});
+player.style.setProperty('--p', '0%');
+/* controls: once nothing moves, they fade out slowly (also right after play starts); any movement or key brings them back */
+const wake = () => {
+  player.classList.remove('idle'); clearTimeout(idleT);
+  if (!mv.paused && !mv.ended) idleT = setTimeout(() => {
+    if (!seeking && !player.querySelector(':focus-visible')) player.classList.add('idle');
+  }, 2600);
+};
+const rest = () => { clearTimeout(idleT); player.classList.remove('idle'); };
+['pointermove', 'pointerdown'].forEach(ev => modal.addEventListener(ev, wake));
+document.addEventListener('keydown', () => { if (modalOpen) wake(); });
+['play', 'playing'].forEach(ev => mv.addEventListener(ev, wake));
+['pause', 'ended'].forEach(ev => mv.addEventListener(ev, rest));
+
+let seeking = false;
+const seekTo = e => {
+  const r = pSeek.getBoundingClientRect();
+  if (mv.duration) mv.currentTime = clamp((e.clientX - r.left) / r.width) * mv.duration;
+};
+pSeek.addEventListener('pointerdown', e => { seeking = true; pSeek.setPointerCapture(e.pointerId); seekTo(e); });
+pSeek.addEventListener('pointermove', e => { if (seeking) seekTo(e); });
+pSeek.addEventListener('pointerup', () => { seeking = false; });
+pSeek.addEventListener('keydown', e => {
+  if (e.key === 'ArrowRight') { mv.currentTime += 5; e.preventDefault(); e.stopPropagation(); }
+  if (e.key === 'ArrowLeft') { mv.currentTime -= 5; e.preventDefault(); e.stopPropagation(); }
+});
+pMute.addEventListener('click', () => {
+  mv.muted = !mv.muted;
+  pMute.innerHTML = icon(mv.muted ? 'i-mute' : 'i-vol');
+});
+const fsEl = () => document.fullscreenElement || document.webkitFullscreenElement;
+const toggleFs = () => {
+  if (fsEl()) return (document.exitFullscreen || document.webkitExitFullscreen).call(document);
+  const r = player.requestFullscreen || player.webkitRequestFullscreen;
+  if (r) r.call(player); else if (mv.webkitEnterFullscreen) mv.webkitEnterFullscreen();
+};
+pFs.addEventListener('click', toggleFs);
+document.addEventListener('keydown', e => {
+  if (!modalOpen) return;
+  if (e.key === 'Escape' && !fsEl()) closeModal();
+  else if (e.key === ' ' && e.target === document.body) { e.preventDefault(); toggle(); }
+  else if (e.key.toLowerCase() === 'f') toggleFs();
+  else if (e.key.toLowerCase() === 'm') pMute.click();
+  else if (e.key === 'ArrowRight' && e.target !== pSeek) mv.currentTime += 5;
+  else if (e.key === 'ArrowLeft' && e.target !== pSeek) mv.currentTime -= 5;
+  else if (e.key === 'Tab') { /* keep focus inside the player */
+    const f = $$('button,[tabindex="0"]', modal).filter(x => x.offsetParent !== null);
+    const first = f[0], last = f[f.length - 1];
+    if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+    else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+  }
+});
+
+/* ---------------------------------------------------------------
+   Footer video (loads late, plays only while visible)
+   --------------------------------------------------------------- */
+const fv = $('#footVid');
+new IntersectionObserver(es => es.forEach(e => {
+  if (e.isIntersecting) { if (!fv.src) fv.src = CONFIG.footerVideo; fv.play().catch(() => {}); } else fv.pause();
+}), { rootMargin: '300px 0px' }).observe(fv);
+$('#yr').textContent = new Date().getFullYear();
+
+/* ---------------------------------------------------------------
+   Nav: scrolled state, sliding indicator, progress, mobile drawer
+   --------------------------------------------------------------- */
+const nav = $('#nav'), links = $('#links'), ind = $('#ind'), burger = $('#burger'), drawer = $('#drawer');
+const linkEls = $$('a', links);
+let activeKey = null, hoverEl = null, indShown = false;
+
+/* The sliding pill follows the hovered link (mouse only), otherwise the active one.
+   When it first appears it is placed in position, never sliding in from the left. */
+function moveInd() {
+  const a = hoverEl || linkEls.find(l => l.dataset.k === activeKey);
+  if (!a) { ind.style.opacity = 0; indShown = false; return; }
+  const w = a.offsetWidth + 'px', x = 'translateX(' + a.offsetLeft + 'px)';
+  if (!indShown) {
+    ind.style.transition = 'none'; ind.style.width = w; ind.style.transform = x;
+    void ind.offsetWidth; ind.style.transition = ''; indShown = true;
+  } else { ind.style.width = w; ind.style.transform = x; }
+  ind.style.opacity = 1;
+}
+function setActive(k) {
+  if (k === activeKey) return;
+  activeKey = k;
+  [...linkEls, ...$$('a', drawer)].forEach(a => a.classList.toggle('on', a.dataset.k === k));
+  moveInd();
+}
+linkEls.forEach(a => a.addEventListener('pointerenter', e => { if (e.pointerType === 'mouse') { hoverEl = a; moveInd(); } }));
+links.addEventListener('pointerleave', () => { hoverEl = null; moveInd(); });
+addEventListener('resize', moveInd);
+
+function closeDrawer() { drawer.classList.remove('open'); burger.setAttribute('aria-expanded', 'false'); burger.setAttribute('aria-label', 'Open menu'); }
+burger.addEventListener('click', () => {
+  const o = !drawer.classList.contains('open');
+  drawer.classList.toggle('open', o); burger.setAttribute('aria-expanded', o); burger.setAttribute('aria-label', o ? 'Close menu' : 'Open menu');
+});
+document.addEventListener('pointerdown', e => { if (!e.target.closest('.nav-in')) closeDrawer(); });
+
+/* After a click on a nav link the pill stays on that link while the page scrolls there. It lets go
+   when the scroll has settled, or as soon as the visitor takes over with the wheel or a touch. */
+let navLock = '', lockIdle = 0, lockMax = 0;
+function unlockNav() { navLock = ''; clearTimeout(lockIdle); clearTimeout(lockMax); req(); }
+function armUnlock(ms) { clearTimeout(lockIdle); lockIdle = setTimeout(unlockNav, ms); }
+function lockNav(k) {
+  navLock = k; setActive(k);
+  armUnlock(450); clearTimeout(lockMax); lockMax = setTimeout(unlockNav, 2500);
+}
+['wheel', 'touchstart'].forEach(ev => addEventListener(ev, () => { if (navLock) unlockNav(); }, { passive: true }));
+
+const SECMAP = { home: 'home', latest: 'works', works: 'works', skills: 'skills', workflow: null, foot: null };
+const secs = $$('[data-sec]');
+const dockW = $('#dockW'), dock = $('#dock'), foot = $('#contact'), heroEl = $('#home');
+let ticking = false;
+function update() {
+  ticking = false;
+  const y = scrollY, vh = innerHeight;
+  nav.classList.toggle('scrolled', y > 40);
+  heroEl.style.setProperty('--hp', clamp(y / (vh * .9)).toFixed(3));
+
+  let cur = 'home';
+  secs.forEach(s => { if (s.getBoundingClientRect().top <= vh * .45) cur = s.dataset.sec; });
+  setActive(navLock || SECMAP[cur]);
+
+  /* dock: fixed at the bottom, then rides the footer line */
+  const h = dock.offsetHeight, base = vh - 22 - h, want = foot.getBoundingClientRect().top - h / 2;
+  const dy = Math.min(0, want - base);
+  dockW.style.transform = 'translate3d(-50%,' + dy.toFixed(1) + 'px,0)';
+  dock.classList.toggle('docked', dy < -1);
+}
+const req = () => { if (!ticking) { ticking = true; requestAnimationFrame(update); } };
+addEventListener('scroll', () => { if (navLock) armUnlock(160); req(); }, { passive: true });
+addEventListener('resize', req);
+update();
+
+});
+</script>
+
+<!-- ======================= SKILLS ORBIT: JS ======================= -->
+<script>
+(() => {
+  const root = document.getElementById('skills');
+  if (!root) return;
+  const $ = s => root.querySelector(s);
+  const stage = $('.so-stage'), ring = $('.so-ring'), glow = $('.so-glow'), panel = $('.so-p'), arc = $('.so-arc'), live = $('.so-live');
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  const SMOOTH = 7.5; // how tightly the ring follows its target (higher = snappier)
+  const clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x));
+
+  /* Icons: Lucide (ISC). The Adobe apps use text monograms. */
+  const svg = d => '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">' + d + '</svg>';
+  const mono = t => '<b class="so-mo">' + t + '</b>';
+  const IC = {
+    ae: mono('Ae'), pr: mono('Pr'),
+    cube: svg('<path d="M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16Z"/><path d="m3.3 7 8.7 5 8.7-5M12 22V12"/>'),
+    cal: svg('<path d="M8 2v4M16 2v4"/><rect width="18" height="18" x="3" y="4" rx="2"/><path d="M3 10h18"/>'),
+    folder: svg('<path d="M20 20a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-7.9a2 2 0 0 1-1.69-.9L9.6 3.9A2 2 0 0 0 7.93 3H4a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2Z"/>'),
+    wave: svg('<path d="M2 12h2M20 12h2M6 8v8M10 5v14M14 8v8M18 10v4"/>'),
+    film: svg('<rect width="18" height="18" x="3" y="3" rx="2"/><path d="M7 3v18M3 7.5h4M3 12h18M3 16.5h4M17 3v18M17 7.5h4M17 16.5h4"/>')
+  };
+
+  /* Content. Tools: t = title, k = level in words. Numbers: v = value, s = suffix, l = label.
+     n = short name inside the circle. Edit freely. */
+  const items = [
+    { ic: 'cal',    n: 'Experience',    k: 'Track record', v: 5,   s: '+', l: 'Years in motion design' },
+    { ic: 'folder', n: 'Projects',      k: 'Track record', v: 70,  s: '+', l: 'Projects completed' },
+    { ic: 'film',   n: 'Runtime',       k: 'Track record', v: 200, s: '+', l: 'Minutes of motion graphics' },
+    { ic: 'ae',     n: 'After Effects', k: 'Primary tool',      t: 'After Effects' },
+    { ic: 'cube',   n: 'Blender',       k: 'Working knowledge', t: 'Blender' },
+    { ic: 'pr',     n: 'Premiere Pro',  k: 'Advanced',          t: 'Premiere Pro' },
+    { ic: 'wave',   n: 'Sound Design',  k: 'Proficient',        t: 'Sound Design' }
+  ];
+  const N = items.length, STEP = 360 / N;
+  const wrap = d => ((d + N / 2) % N + N) % N - N / 2;
+  const mod = d => ((d % N) + N) % N;   // idx keeps counting up, so the ring can turn on forever
+
+  /* idx = the item the orbit is turning to, pos = where the ring is right now (eased) */
+  let idx = 0, pos = 0, intro = 0, cur = -1, first = true, last = performance.now();
+
+  /* Auto-turn: the orbit moves on by itself every few seconds while it is on screen. It waits while the
+     pointer is over it or a keyboard user is on it, and after any use it waits a while before turning again. */
+  const AUTO_MS = 3200;
+  let autoT = 0, over = false, moved = false, hoverT = 0;
+  const poke = () => { moved = true; autoT = -AUTO_MS * .5; };
+  const kbd = () => { try { return stage.matches(':focus-visible') || !!stage.querySelector(':focus-visible'); } catch (_) { return false; } };
+
+  /* ---------- Circles ---------- */
+  const nodes = items.map((it, i) => {
+    const b = document.createElement('button');
+    b.type = 'button'; b.className = 'so-n';
+    b.setAttribute('aria-label', (it.t ? it.t + ', ' + it.k.toLowerCase() : it.v + it.s + ' ' + it.l.toLowerCase()));
+    b.innerHTML = '<span class="so-f"><span class="so-c"><span class="so-ic">' + IC[it.ic] + '</span><span class="so-nm">' + it.n + '</span></span></span>';
+    b.addEventListener('click', () => { idx += Math.round(wrap(i - idx)); poke(); });
+    ring.appendChild(b);
+    return { el: b, ph: (i * 2.4) % 6.283 }; // per-circle phase for the idle float
+  });
+
+  /* ---------- Centre panel: After-Effects-style text transitions ----------
+     Each item is its own layer. The new layer is stacked on top of the old one, so the old text
+     leaves while the new text arrives (overlapping, like keyframes on two layers). Direction follows
+     the movement: moving forward, text enters from below and leaves upward; backwards plays in reverse.
+     Everything is the Web Animations API with fill:'backwards' on entrances, so there is never a flash
+     of un-animated text. If you move fast and a layer is interrupted mid-entrance, it fades out as one
+     piece, and at most two outgoing layers exist at any moment. Counters are time-based and always land
+     exactly on the final value. */
+  const EASE_OUT = 'cubic-bezier(.16,1,.3,1)';
+  const EASE_IN  = 'cubic-bezier(.7,0,.84,0)';
+  const POP      = 'cubic-bezier(.34,1.56,.64,1)';
+  const APPLE    = 'cubic-bezier(.28,.11,.32,1)';   // Apple's own ease: quick start, long soft landing
+  const APPLE_IN = 'cubic-bezier(.4,0,1,1)';
+
+  const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+  const chSpan = c => '<span class="so-msk"><span class="so-ch">' + esc(c) + '</span></span>';
+  const words = (txt, perChar) => txt.split(' ').map(w =>
+    '<span class="so-wd">' + (perChar ? [...w].map(chSpan).join('') : chSpan(w)) + '</span>').join(' ');
+
+  function build(it) {
+    const ly = document.createElement('div');
+    ly.className = 'so-ly';
+    const big = it.t
+      ? words(it.t, true)
+      : '<span class="so-msk"><span class="so-ch"><span class="so-numwrap"><span class="so-ghost">' + it.v + '</span>' +
+        '<span class="so-num" data-v="' + it.v + '">' + (reduce ? it.v : 0) + '</span></span></span></span>' +
+        '<span class="so-s">' + esc(it.s) + '</span>';
+    ly.innerHTML =
+      '<div class="so-k">' + esc(it.k) + '</div>' +
+      '<div class="so-b' + (it.t ? ' so-t' : '') + '"><span class="so-gl"></span>' + big + '</div>' +
+      (it.l ? '<div class="so-l">' + words(it.l, false) + '</div>' : '');
+    return ly;
+  }
+
+  function count(ly, delay, k) {
+    const el = ly.querySelector('.so-num');
+    if (!el || reduce) return;
+    const v = +el.dataset.v, dur = 1000 * k, t0 = performance.now() + delay;
+    let raf = 0, dead = false;
+    const step = t => {
+      if (dead) return;
+      const p = clamp((t - t0) / dur);
+      el.textContent = p >= 1 ? v : Math.round(v * (1 - Math.pow(2, -10 * p)));
+      if (p < 1) raf = requestAnimationFrame(step);
+    };
+    raf = requestAnimationFrame(step);
+    ly._stop = () => { dead = true; cancelAnimationFrame(raf); };
+  }
+
+  /* Apple-style: nothing slides, spins or bounces. Every line (tag, each word of the title or the number,
+     the label) fades in out of a blur with a short upward drift, one after another, on Apple's ease.
+     The outgoing layer simply fades and blurs away as one piece while the new one arrives. */
+  function enter(ly, dir, fast) {
+    const k = fast ? .6 : 1, anims = [];
+    const add = (el, delay, dur) => {
+      if (!el) return;
+      anims.push(el.animate(
+        [{ opacity: 0, filter: 'blur(14px)', transform: 'translateY(' + 16 * dir + 'px)' },
+         { opacity: 1, filter: 'blur(0px)',  transform: 'translateY(0px)' }],
+        { duration: dur * k, delay: delay * k, easing: APPLE, fill: 'backwards' }));
+    };
+    add(ly.querySelector('.so-k'), 0, 750);
+    const g = ly.querySelector('.so-gl');
+    if (g) anims.push(g.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 1100 * k, delay: 100 * k, easing: APPLE, fill: 'backwards' }));
+    const big = [...ly.querySelectorAll('.so-b > .so-wd, .so-b > .so-msk')];
+    big.forEach((el, i) => add(el, 100 + i * 80, 900));
+    add(ly.querySelector('.so-s'), 160 + Math.max(0, big.length - 1) * 80, 900);
+    [...ly.querySelectorAll('.so-l .so-wd')].forEach((el, i) => add(el, 260 + i * 55, 850));
+    return Promise.all(anims.map(a => a.finished));
+  }
+
+  function leave(ly, dir, fast) {
+    const k = fast ? .6 : 1;
+    return [ly.animate(
+      [{ opacity: 1, filter: 'blur(0px)', transform: 'translateY(0px)' },
+       { opacity: 0, filter: 'blur(10px)', transform: 'translateY(' + -10 * dir + 'px)' }],
+      { duration: (ly._in ? 220 : 340) * k, easing: APPLE_IN, fill: 'forwards' })];
+  }
+
+  let curLy = null, tShow = 0;
+  const leaving = [];
+  const kill = ly => { if (ly._stop) ly._stop(); ly.remove(); };
+  function retire(ly, dir, fast) {
+    while (leaving.length >= 2) kill(leaving.shift()); // never more than two outgoing layers
+    leaving.push(ly);
+    const done = () => { kill(ly); const j = leaving.indexOf(ly); if (j > -1) leaving.splice(j, 1); };
+    Promise.all(leave(ly, dir, fast).map(a => a.finished)).then(done, done);
+  }
+  function resetPanel() {
+    leaving.splice(0).forEach(kill);
+    if (curLy) kill(curLy);
+    curLy = null; panel.textContent = '';
+  }
+
+  function show(i, dir) {
+    const it = items[mod(i)], now = performance.now(), fast = now - tShow < 380; // quick successive changes play a tighter version
+    tShow = now;
+    nodes.forEach((n, k) => n.el.setAttribute('aria-current', k === mod(i)));
+    live.textContent = it.t ? it.t + ', ' + it.k : it.v + it.s + ' ' + it.l;
+    const ly = build(it);
+    if (reduce) { if (curLy) kill(curLy); curLy = ly; panel.appendChild(ly); return; }
+    if (curLy) retire(curLy, dir, fast);
+    curLy = ly; ly._in = true;
+    panel.appendChild(ly);
+    enter(ly, dir, fast).then(() => { ly._in = false; }, () => {});
+    count(ly, 180 * (fast ? .6 : 1), fast ? .6 : 1);
+  }
+
+  /* ---------- Draw: ring position, focus, gentle idle float ---------- */
+  function draw(dt, t) {
+    const sr = stage.getBoundingClientRect(), W = sr.width, R = W * .38;
+    const e = reduce ? 1 : 1 - Math.pow(1 - intro, 3);
+    ring.style.opacity = clamp(e * 1.8);
+    ring.style.transform = 'scale(' + (.72 + .28 * e).toFixed(3) + ')';
+    glow.style.setProperty('--o', (e * .9).toFixed(2));
+    panel.style.opacity = clamp((e - .5) * 3);
+    /* the text drifts a hair with the ring while it turns, then settles */
+    if (!reduce) {
+      const lag = clamp(idx - pos, -1, 1);
+      panel.style.transform = 'translate3d(0,' + (-lag * W * .012).toFixed(2) + 'px,0) scale(' + (1 - Math.abs(lag) * .025).toFixed(4) + ')';
+    }
+    nodes.forEach((n, i) => {
+      const d = wrap(i - pos + (1 - e) * 1.4);
+      const a = (-90 + d * STEP) * Math.PI / 180, x = Math.cos(a) * R, y = Math.sin(a) * R;
+      const f0 = clamp(1 - Math.abs(d) * 1.6), f = f0 * f0 * (3 - 2 * f0);
+      const fl = reduce ? 0 : Math.sin(t / 1600 + n.ph) * (1 - f) * W * .006; // idle float, still when focused
+      const s = n.el.style;
+      s.transform = 'translate3d(' + x.toFixed(1) + 'px,' + (y + fl).toFixed(1) + 'px,0) scale(' + (1 + .08 * f).toFixed(3) + ')';
+      s.setProperty('--f', f.toFixed(3));
+    });
+    arc.style.strokeDashoffset = 239 * (1 - clamp((mod(pos + .5) + .5) / N));
+  }
+
+  function frame(t) {
+    const dt = Math.min((t - last) / 1000, .05); last = t;
+    const r = root.getBoundingClientRect(), vh = innerHeight;
+    if (r.bottom > 0 && r.top < vh) {
+      intro = clamp((vh - r.top) / (vh * .85));
+      if (first) { idx = mod(idx); pos = idx; first = false; }
+      pos += (idx - pos) * (reduce ? 1 : 1 - Math.exp(-dt * SMOOTH));
+      if (!reduce) {
+        const sr = stage.getBoundingClientRect();
+        if ((over && t - hoverT < 2200) || intro < .5 || sr.top > vh * .9 || sr.bottom < vh * .1) { if (autoT > 0) autoT = 0; }
+        else {
+          autoT += dt * 1000;
+          if (autoT >= AUTO_MS) { autoT = 0; if (!kbd()) idx += 1; }
+        }
+      }
+      /* the very first text waits until the panel is actually fading in, so its entrance is seen */
+      if (idx !== cur && (cur !== -1 || intro > .4)) { show(idx, cur === -1 ? 1 : (idx > cur ? 1 : -1)); cur = idx; }
+      root.classList.toggle('so-go', moved);
+      draw(dt, t);
+    } else if (cur !== -1) {
+      /* section left the screen: reset, so the intro plays again on the next visit */
+      cur = -1; first = true; autoT = 0; resetPanel();
+    }
+    requestAnimationFrame(frame);
+  }
+
+  /* ---------- Input ----------
+     The page is never hijacked. The wheel turns the orbit ONLY while
+       1. the pointer is over the orbit, and
+       2. the section fills the screen (so the orbit is fully in view).
+     One wheel gesture = one item. At the first / last item the wheel is released,
+     so the page simply carries on scrolling. Anywhere else the page scrolls normally. */
+  const inZone = el => !!(el && el.closest && el.closest('.so-stage'));
+  const engaged = () => { const r = root.getBoundingClientRect(), vh = innerHeight; return r.top <= vh * .1 && r.bottom >= vh * .9; };
+  let acc = 0, accT = 0, lockT = 0;
+  addEventListener('wheel', e => {
+    if (e.ctrlKey || !inZone(e.target) || !engaged()) return;
+    let dy = Math.abs(e.deltaX) > Math.abs(e.deltaY) ? e.deltaX : e.deltaY;
+    if (e.deltaMode === 1) dy *= 16; else if (e.deltaMode === 2) dy *= innerHeight;
+    if (!dy) return;
+    const dir = dy > 0 ? 1 : -1, m = mod(idx);
+    if ((dir > 0 && m === N - 1) || (dir < 0 && m === 0)) { acc = 0; return; }   // first / last item: let the page scroll on
+    e.preventDefault(); poke();
+    const now = performance.now();
+    if (now < lockT) return;
+    if (now - accT > 220) acc = 0;                  // a new gesture
+    accT = now; acc += dy;
+    if (Math.abs(acc) >= 36) { acc = 0; idx += dir; lockT = now + 520; }
+  }, { passive: false });
+
+  /* touch: a horizontal swipe on the orbit turns it; vertical swipes scroll the page as usual */
+  let tx = 0, ty = 0, tOn = false;
+  stage.addEventListener('touchstart', e => { const t = e.touches[0]; tx = t.clientX; ty = t.clientY; tOn = true; }, { passive: true });
+  stage.addEventListener('touchmove', e => {
+    if (!tOn) return;
+    const t = e.touches[0], dx = t.clientX - tx, dy = t.clientY - ty;
+    if (Math.abs(dx) > 46 && Math.abs(dx) > Math.abs(dy) * 1.2) { tOn = false; idx += (dx < 0 ? 1 : -1); poke(); }
+  }, { passive: true });
+  stage.addEventListener('touchend', () => { tOn = false; }, { passive: true });
+
+  stage.addEventListener('keydown', e => {
+    const d = { ArrowDown: 1, ArrowRight: 1, ArrowUp: -1, ArrowLeft: -1 }[e.key];
+    if (d) { e.preventDefault(); idx += d; poke(); }
+  });
+  stage.addEventListener('pointerenter', e => { if (e.pointerType === 'mouse') { stage.classList.add('hot'); over = true; } });
+  stage.addEventListener('pointermove', () => { hoverT = performance.now(); });
+  stage.addEventListener('pointerleave', () => { stage.classList.remove('hot'); over = false; });
+
+  /* start after the font is ready (max 1.2 s), so letter widths never change mid-animation */
+  const boot = () => requestAnimationFrame(frame);
+  if (document.fonts && document.fonts.ready) {
+    Promise.race([document.fonts.ready, new Promise(r => setTimeout(r, 1200))]).then(boot, boot);
+  } else boot();
+})();
+</script>
+
+<!-- ======================= WORKFLOW: JS ======================= -->
+<script>
+(() => {
+  const root = document.getElementById('workflow');
+  if (!root) return;
+  const panel = document.getElementById('wfPanel'), track = document.getElementById('wfTrack'), cti = document.getElementById('wfCti');
+  const pill = document.getElementById('wfPill'), title = document.getElementById('wfTitle');
+  const bars = [...root.querySelectorAll('.wf-bar')];
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const clamp = (x, a, b) => Math.min(b, Math.max(a, x));
+
+  const IDLE = { pill: 'READY', title: 'Motion Workflow' };
+  const INSET = 18;   // px kept free at both ends so the playhead never gets cut by the panel edge
+  const spans = bars.map(el => {
+    const from = parseFloat(el.style.left), to = from + parseFloat(el.style.width);
+    return { el, from, to, pill: 'PHASE 0' + el.dataset.step, name: el.dataset.full };
+  });
+
+  let pos = 0, target = 0, width = track.clientWidth, active = null, raf = 0, last = 0;
+  const touchOnly = matchMedia('(hover: none)').matches;
+  const mob = matchMedia('(max-width:900px)');   /* small screens: the playhead stays in the middle, the layers move under it */
+  const AUTO = 3.4;      // % of the timeline per second while nobody is interacting (one pass is roughly half a minute)
+  const RESUME = 1800;   // ms of calm after the last wheel / drag / page scroll before it plays again
+  const HOLD = 900;      // ms it rests on the last phase before gliding back to the start
+  let touched = -1e9, holdUntil = 0, rewind = false, inView = false;
+  function touch() { touched = performance.now(); rewind = false; holdUntil = 0; }
+
+  /* labels swap at once: no animation on any text in this section */
+  function show(s) {
+    if (s === active) return;
+    if (active) active.el.classList.remove('on');
+    active = s;
+    if (s) { s.el.classList.add('on'); pill.textContent = s.pill; title.textContent = s.name; }
+    else { pill.textContent = IDLE.pill; title.textContent = IDLE.title; }
+  }
+  const xOf = p => INSET + p / 100 * Math.max(width - INSET * 2, 1);
+  function render() {
+    const x = xOf(pos);
+    cti.style.transform = 'translate3d(' + x.toFixed(1) + 'px,0,0)';
+    track.style.transform = mob.matches ? 'translate3d(' + (panel.clientWidth / 2 - x).toFixed(1) + 'px,0,0)' : '';
+    const f = x / width * 100;
+    show(spans.find(s => f >= s.from && f < s.to) || null);
+  }
+  function frame(t) {
+    raf = 0;
+    const dt = Math.min((t - last) / 1000, .1); last = t;
+    if (!reduce && inView && t - touched > RESUME) {
+      if (rewind) { if (pos < .4) rewind = false; }
+      else if (target >= 100) {
+        if (!holdUntil) holdUntil = t + HOLD;
+        else if (t >= holdUntil) { holdUntil = 0; rewind = true; target = 0; }   // glide back to the start, then play again
+      } else target = Math.min(100, target + AUTO * dt);
+    }
+    pos = reduce ? target : pos + (target - pos) * (1 - Math.exp(-dt * (rewind ? 3.4 : 9)));   // light inertia, no overshoot
+    if (Math.abs(target - pos) < .02) pos = target;
+    render();
+    if ((inView && !reduce) || pos !== target) raf = requestAnimationFrame(frame);
+  }
+  function start() { if (!raf) { last = performance.now(); raf = requestAnimationFrame(frame); } }
+  function setTarget(v) { touch(); target = clamp(v, 0, 100); start(); }
+
+  /* Idle: the playhead plays along the timeline by itself while the section is on screen.
+     Mouse / trackpad: the wheel moves it while the pointer is inside the timeline panel
+     (and the panel is fully on screen). At either end the wheel is released, so the page carries on scrolling.
+     Page scroll: scrolling the page while the section is on screen pushes it forward or back. */
+  panel.addEventListener('wheel', e => {
+    if (touchOnly || e.ctrlKey) return;
+    const r = panel.getBoundingClientRect();
+    if (r.top < 0 || r.bottom > innerHeight) return;
+    let d = Math.abs(e.deltaX) > Math.abs(e.deltaY) ? e.deltaX : e.deltaY;
+    if (e.deltaMode === 1) d *= 16; else if (e.deltaMode === 2) d *= innerHeight;
+    if (!d) return;
+    if ((d > 0 && target >= 100) || (d < 0 && target <= 0)) return;   // at the end: let the page scroll on
+    e.preventDefault();
+    setTarget(target + d / 18);
+  }, { passive: false });
+
+  let lastY = scrollY;
+  addEventListener('scroll', () => {
+    const y = scrollY, d = y - lastY; lastY = y;
+    if (!inView || !d) return;
+    touch(); target = clamp(target + d / 12, 0, 100); start();
+  }, { passive: true });
+  new IntersectionObserver(es => { inView = es[0].isIntersecting; if (inView) start(); }, { threshold: .15 }).observe(panel);
+
+  new ResizeObserver(() => {
+    width = track.clientWidth; render();
+    panel.tabIndex = panel.scrollWidth > panel.clientWidth + 1 ? 0 : -1;   /* scrollable on small screens: keyboard reachable */
+  }).observe(track);
+
+  /* mouse: drag on the empty track to scrub; drag a phase up or down to move it */
+  const toPos = e => { const r = track.getBoundingClientRect(); return clamp((e.clientX - r.left - INSET) / Math.max(r.width - INSET * 2, 1) * 100, 0, 100); };
+  let scrubbing = false;
+  track.addEventListener('pointerdown', e => {
+    if (mob.matches || e.pointerType !== 'mouse' || e.button !== 0 || e.target.closest('.wf-bar')) return;
+    scrubbing = true; track.setPointerCapture(e.pointerId); touch(); target = pos = toPos(e); render();
+  });
+  track.addEventListener('pointermove', e => { if (scrubbing) { touch(); target = pos = toPos(e); render(); } });
+  ['pointerup', 'pointercancel'].forEach(ev => track.addEventListener(ev, () => { scrubbing = false; }));
+
+  /* small screens: drag sideways and the layers follow the finger while the playhead stays put */
+  let dX = null, dPos = 0;
+  track.addEventListener('pointerdown', e => {
+    if (!mob.matches || (e.pointerType === 'mouse' && e.button !== 0)) return;
+    dX = e.clientX; dPos = pos; touch(); try { track.setPointerCapture(e.pointerId); } catch (_) {}
+  });
+  track.addEventListener('pointermove', e => {
+    if (dX === null || !mob.matches) return;
+    touch(); target = pos = clamp(dPos - (e.clientX - dX) / Math.max(width - INSET * 2, 1) * 100, 0, 100); render();
+  });
+  ['pointerup', 'pointercancel'].forEach(ev => track.addEventListener(ev, () => { dX = null; }));
+  mob.addEventListener('change', render);
+  new ResizeObserver(render).observe(panel);
+
+  bars.forEach(b => {
+    let drag = false, sy = 0, st = 0;
+    b.addEventListener('pointerdown', e => {
+      if (e.pointerType !== 'mouse' || e.button !== 0) return;
+      drag = true; sy = e.clientY; st = parseFloat(b.style.top) || 0;
+      b.setPointerCapture(e.pointerId); b.classList.add('drag');
+    });
+    b.addEventListener('pointermove', e => {
+      if (!drag) return;
+      b.style.top = clamp(st + e.clientY - sy, 0, track.clientHeight - b.offsetHeight) + 'px';
+    });
+    const up = () => { drag = false; b.classList.remove('drag'); };
+    b.addEventListener('pointerup', up); b.addEventListener('pointercancel', up);
+  });
+
+  target = pos = 0; render();
+})();
+</script>
+<div class="gc" aria-hidden="true"><div class="gc-a" style="transform: translate3d(848px, 12px, 0px);"><svg width="32" height="34" viewBox="0 0 32 34"><defs><lineargradient id="gcg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5b9dff"></stop><stop offset=".55" stop-color="#2b78ff"></stop><stop offset="1" stop-color="#0a5cf0"></stop></lineargradient></defs><path d="M6 6L26 13L16.2 16.2L13 26Z" fill="#0a45c8" stroke="#0a45c8" stroke-width="6" stroke-linejoin="round"></path><path d="M6 6L26 13L16.2 16.2L13 26Z" fill="url(#gcg)" stroke="url(#gcg)" stroke-width="2.4" stroke-linejoin="round"></path></svg></div><div class="gc-t" style="transform: translate3d(848px, 12px, 0px);"><div class="gc-b" style="width: 58px;"><div class="gc-x"><b id="gcm">Home</b></div></div></div><div class="gc-b gc-m"><div class="gc-x"><b>Home</b></div></div></div>
+<script>
+(() => {
+  const root = document.documentElement, $ = s => document.querySelector(s);
+  const reduce = matchMedia('(prefers-reduced-motion:reduce)').matches;
+  const fine = matchMedia('(hover:hover) and (pointer:fine)').matches;
+
+  /* smooth scroll: the wheel moves a target and the page follows it with a critically damped
+     spring (time-based, so it feels the same at 60 or 144 Hz, and velocity never jumps).
+     The orbit, the timeline, the video modal and nested scrollers keep their own wheel. */
+  const WHEEL_T = .16, JUMP_T = .3;   /* bigger = floatier; smaller = snappier */
+  let target = scrollY, cur = scrollY, vel = 0, busy = false, prog = false, T = WHEEL_T;
+  const maxY = () => root.scrollHeight - innerHeight;
+  const clamp = v => Math.max(0, Math.min(maxY(), v));
+  const nested = (el, dy) => {
+    for (; el && el !== document.body && el !== root; el = el.parentElement) {
+      if (el.scrollHeight <= el.clientHeight + 1 || !/(auto|scroll)/.test(getComputedStyle(el).overflowY)) continue;
+      if (dy < 0 ? el.scrollTop > 0 : el.scrollTop + el.clientHeight < el.scrollHeight - 1) return true;
+    }
+    return false;
+  };
+  if (!reduce) {
+    addEventListener('wheel', e => {
+      if (e.defaultPrevented || e.ctrlKey || document.body.classList.contains('lock')) return;
+      if (Math.abs(e.deltaX) > Math.abs(e.deltaY)) return;
+      let dy = e.deltaY;
+      if (e.deltaMode === 1) dy *= 16; else if (e.deltaMode === 2) dy *= innerHeight;
+      if (!dy || nested(e.target, dy)) return;
+      e.preventDefault();
+      if (!busy) { cur = target = scrollY; vel = 0; }
+      else if (prog) { prog = false; target = cur; }   /* the visitor takes over from a menu glide */
+      T = WHEEL_T; target = clamp(target + dy); busy = true;
+    }, { passive: false });
+    addEventListener('scroll', () => { if (!busy) { target = cur = scrollY; vel = 0; } }, { passive: true });
+  }
+  window.__glide = { to(y) { if (!busy) { cur = scrollY; vel = 0; } prog = true; T = JUMP_T; target = clamp(y); busy = true; } };
+
+  /* cursor tag: one line naming what is under the pointer. Edit describe() to change any wording. */
+  const c = $('.gc'), arrow = $('.gc-a'), tag = $('.gc-t'), box = $('.gc-t .gc-b');
+  const lm = $('#gcm'), meas = $('.gc-m'), mb = meas.querySelector('b');
+  const REGION = { home: 'Home', latest: 'Latest work', works: 'Selected works', skills: 'Skills', workflow: 'Workflow', foot: 'Contact' };
+  const KEY = { contact: 'foot' };
+  const HOST = { 't.me': 'Telegram', 'instagram.com': 'Instagram', 'youtube.com': 'YouTube', 'x.com': 'X' };
+  const HOT = 'a[href],button,[role="button"],.card,.so-n,.p-seek,.wf-bar,input,select,textarea,label,summary';
+  const txt = (el, n = 26) => {
+    const v = ((el && el.textContent) || '').replace(/\s+/g, ' ').trim();
+    return v.length > n ? v.slice(0, n - 1) + '…' : v;
+  };
+  const describe = t => {
+    const sec = t.closest('[data-sec]');
+    let el;
+    if (t.closest('.brand')) return 'Back to top';
+    if (t.closest('.foot-name')) return 'Motion designer';
+    if ((el = t.closest('.dk'))) return el.getAttribute('aria-label') || 'Link';
+    if ((el = t.closest('.card'))) return txt(el.querySelector('h3')) || 'Project';
+    if (t.closest('.watch')) return 'Play latest video';
+    if ((el = t.closest('.p-big,.p-b,.m-x'))) return el.getAttribute('aria-label') || 'Button';
+    if (t.closest('.p-seek')) return 'Seek';
+    if (t.closest('.burger')) return 'Menu';
+    if ((el = t.closest('.so-n'))) return txt(el.querySelector('.so-nm')) || 'Skill';
+    if (t.closest('.so-stage')) return 'Skills orbit';
+    if ((el = t.closest('.wf-bar'))) return txt(el) || 'Step';
+    if (t.closest('.wf-track')) return 'Timeline';
+    if ((el = t.closest('.chip'))) return txt(el);
+    if ((el = t.closest('a[href]'))) {
+      const h = el.getAttribute('href') || '';
+      if (/^https?:/.test(h)) {
+        let host = ''; try { host = new URL(h).hostname.replace(/^www\./, ''); } catch (_) {}
+        return HOST[host] || host || 'Link';
+      }
+      const k = h.replace('#', '');
+      return REGION[KEY[k] || k] || txt(el);
+    }
+    if ((el = t.closest('button'))) return txt(el.querySelector('.bt') || el) || el.getAttribute('aria-label') || 'Button';
+    if (t.closest('.player')) return 'Player';
+    return (sec && REGION[sec.dataset.sec]) || 'Page';
+  };
+
+  let lab = null, pend = null, swapT = 0, lastT = null;
+  const apply = a => { lab = a; lm.textContent = mb.textContent = a; box.style.width = meas.offsetWidth + 'px'; };
+  /* old text fades out, the box morphs to the new width, new text fades in */
+  const show = a => {
+    if (lab === null) return apply(a);
+    if (a === lab) { clearTimeout(swapT); pend = null; c.classList.remove('swap'); return; }
+    if (a === pend) return;
+    pend = a; c.classList.add('swap'); clearTimeout(swapT);
+    swapT = setTimeout(() => { apply(pend); pend = null; c.classList.remove('swap'); }, 120);
+  };
+  const probe = t => {
+    if (!t || !t.closest) return;
+    c.classList.toggle('hov', !!t.closest(HOT));
+    if (t !== lastT) { lastT = t; show(describe(t)); }
+  };
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => lab !== null && apply(lab));
+
+  let mx = 0, my = 0, ax = 0, ay = 0, tx = 0, ty = 0, shown = false;
+  if (fine) {
+    root.classList.add('has-cursor');
+    addEventListener('mousemove', e => {
+      mx = e.clientX; my = e.clientY;
+      if (!shown) { ax = tx = mx; ay = ty = my; shown = true; }
+      probe(e.target); c.classList.add('on');
+    }, { passive: true });
+    addEventListener('mousedown', () => c.classList.add('down'));
+    addEventListener('mouseup', () => c.classList.remove('down'));
+    addEventListener('touchstart', () => c.classList.remove('on'), { passive: true });
+    root.addEventListener('mouseleave', () => c.classList.remove('on'));
+    root.addEventListener('mouseenter', () => shown && c.classList.add('on'));
+    /* in fullscreen video the page cursor is not drawn, so give the system cursor back */
+    ['fullscreenchange', 'webkitfullscreenchange'].forEach(ev => document.addEventListener(ev, () => {
+      const on = !(document.fullscreenElement || document.webkitFullscreenElement);
+      root.classList.toggle('has-cursor', on); c.style.display = on ? '' : 'none';
+    }));
+  } else c.remove();
+
+  let last = 0, lastY = -1;
+  const loop = now => {
+    const dt = Math.min(.05, last ? (now - last) / 1000 : 1 / 60); last = now;
+    if (busy) {
+      const w = 2 / T, x = w * dt, e = 1 / (1 + x + .48 * x * x + .235 * x * x * x);
+      const d = cur - target, tmp = (vel + w * d) * dt;
+      vel = (vel - w * tmp) * e; cur = clamp(target + (d + tmp) * e);
+      if (Math.abs(target - cur) < .3 && Math.abs(vel) < 6) { cur = target; vel = 0; busy = prog = false; }
+      scrollTo(0, cur);
+    }
+    if (fine && shown) {
+      const k1 = reduce ? 1 : .55, k2 = reduce ? 1 : .17;   /* arrow snappy, tag a soft trail */
+      ax += (mx - ax) * k1; ay += (my - ay) * k1; tx += (mx - tx) * k2; ty += (my - ty) * k2;
+      arrow.style.transform = 'translate3d(' + ax + 'px,' + ay + 'px,0)';
+      tag.style.transform = 'translate3d(' + tx + 'px,' + ty + 'px,0)';
+      if (scrollY !== lastY) { lastY = scrollY; probe(document.elementFromPoint(mx, my)); }
+    }
+    requestAnimationFrame(loop);
+  };
+  requestAnimationFrame(loop);
+})();
+</script>
+
+
+</body><div id="in-page-channel-node-id-v2" data-channel-name="in_page_channel_ehwnyP" data-channel-owner-id="558788b2da4159a0c8d6c1aae4285f77"></div></html>
